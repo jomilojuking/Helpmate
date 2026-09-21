@@ -1,0 +1,102 @@
+[
+  {
+    "topic": "Academic advising",
+    "question": "Who is my academic advisor?",
+    "keywords": ["advisor", "adviser", "advising", "casa", "register", "registration", "schedule"],
+    "answer": "New Morgan State students are assigned an advisor in the Center for Academic Success and Achievement (CASA) and keep that advisor until they have earned 55 credits. After that you move to an advisor in the Computer Science department. CASA recommends meeting your advisor at least twice a semester.",
+    "contact": "CASA — Tyler Hall Suite 117, 443-885-3380, CASA@morgan.edu",
+    "source_name": "Morgan State — First Year Advising",
+    "source_url": "https://www.morgan.edu/fyadvising",
+    "international_only": false
+  },
+  {
+    "topic": "Course planning",
+    "question": "What classes do I take my first semester?",
+    "keywords": ["classes", "class", "courses", "course", "first", "semester", "freshman", "curriculum", "sequence", "cosc", "111"],
+    "answer": "The first semester of the BS in Computer Science is 15 credits: COSC 111 Introduction to Computer Science I (4), ENGL 101 Freshman Composition I (3), MATH 241 Calculus I (4), a General Education CT course (3), and ORNS 106 Freshman Orientation (1).",
+    "contact": "Computer Science department — McMechen Hall Suite 507, compsci@morgan.edu",
+    "source_name": "Morgan State — CS Curriculum Sequence (PDF)",
+    "source_url": "https://www.morgan.edu/Documents/ACADEMIA/SCHOOLS/SCMNS/CURRICULUM%20SEQUENCES/COMPUTER%20SCIENCE.pdf",
+    "international_only": false
+  },
+  {
+    "topic": "Tutoring",
+    "question": "Where can I get free tutoring?",
+    "keywords": ["tutoring", "tutor", "help", "struggling", "stuck", "study", "support"],
+    "answer": "CASA offers free tutoring to Morgan State students, including help with math and computer science courses. Sessions are available in person and online, and you do not need to be failing a class to use it.",
+    "contact": "CASA tutoring — 443-885-3380, CASA@morgan.edu",
+    "source_name": "Morgan State — Tutoring",
+    "source_url": "https://www.morgan.edu/tutoring",
+    "international_only": false
+  },
+  {
+    "topic": "Careers",
+    "question": "Who helps with my resume and interviews?",
+    "keywords": ["resume", "interview", "career", "job", "jobs", "handshake", "employer", "hiring"],
+    "answer": "The Center for Career Development reviews resumes, runs mock interviews, and hosts career fairs. Job and internship postings for Morgan State students are on Handshake, which you log into with your Morgan credentials.",
+    "contact": "Center for Career Development — morgan.edu/careerdevelopment",
+    "source_name": "Morgan State — Center for Career Development",
+    "source_url": "https://www.morgan.edu/careerdevelopment",
+    "international_only": false
+  },
+  {
+    "topic": "Internships",
+    "question": "How do I find an internship?",
+    "keywords": ["internship", "internships", "intern", "summer", "experience", "apply"],
+    "answer": "Start with Handshake and the Career Development internship page, which lists Morgan State partner employers. Many summer internships close applications in the fall, so first- and second-year students should look for programs that say they accept freshmen and sophomores.",
+    "contact": "Center for Career Development — morgan.edu/careerdevelopment",
+    "source_name": "Morgan State — Internships",
+    "source_url": "https://www.morgan.edu/center-for-career-development/employers/internships",
+    "international_only": false
+  },
+  {
+    "topic": "Graduate school",
+    "question": "What graduate programs does the department offer?",
+    "keywords": ["graduate", "grad", "masters", "master", "phd", "doctorate", "research"],
+    "answer": "The Department of Computer Science offers graduate degrees beyond the BS, and faculty research labs take undergraduate students. If you are thinking about graduate school, the usual first step is asking a professor whose research interests you about joining their lab.",
+    "contact": "Computer Science department — compsci@morgan.edu",
+    "source_name": "Morgan State — CS Degrees and Programs",
+    "source_url": "https://www.morgan.edu/computer-science/degrees-and-programs",
+    "international_only": false
+  },
+  {
+    "topic": "Clubs",
+    "question": "What clubs can I join as a CS major?",
+    "keywords": ["club", "clubs", "organization", "organizations", "society", "chapter", "join"],
+    "answer": "PLACEHOLDER — this entry has not been confirmed with the department yet. Morgan State CS students have student chapters and computing organizations available, but the current list needs to come from the department before it goes in here.",
+    "contact": "Computer Science department — compsci@morgan.edu",
+    "source_name": "Morgan State — Computer Science",
+    "source_url": "https://www.morgan.edu/computer-science",
+    "international_only": false
+  },
+  {
+    "topic": "International students",
+    "question": "What is CPT and when can I use it?",
+    "keywords": ["cpt", "curricular", "practical", "training", "work", "internship", "authorization"],
+    "answer": "Curricular Practical Training (CPT) is work authorization for an internship that is part of your academic program. It has to be authorized by the Office of International Students and Scholars before you start working, and your I-20 must be updated. Never start a paid internship on F-1 status without talking to OISS first.",
+    "contact": "OISS — 443-885-4033, international.affairs@morgan.edu",
+    "source_name": "Morgan State — International Student Employment",
+    "source_url": "https://morgan.edu/international-student-and-faculty-services/employment",
+    "international_only": true
+  },
+  {
+    "topic": "International students",
+    "question": "Can I work on campus as an F-1 student?",
+    "keywords": ["campus", "work", "job", "employment", "f1", "visa", "hours", "international"],
+    "answer": "F-1 students are generally limited to on-campus employment during their first academic year, with a cap on hours while school is in session. The rules depend on your specific status, so confirm them with OISS before accepting any position.",
+    "contact": "OISS — 443-885-4033, international.affairs@morgan.edu",
+    "source_name": "Morgan State — International Student Employment",
+    "source_url": "https://morgan.edu/international-student-and-faculty-services/employment",
+    "international_only": true
+  },
+  {
+    "topic": "About Helpmate",
+    "question": "What can Helpmate help me with?",
+    "keywords": ["helpmate", "scope", "about", "cover", "covers", "topics", "limits"],
+    "answer": "Helpmate answers questions about advising, courses, tutoring, careers, internships, graduate school, clubs, and international student requirements, and links to the Morgan State page each answer came from. It does not replace your advisor or professors, it cannot see your grades or account, and it cannot approve anything.",
+    "contact": "Computer Science department — compsci@morgan.edu",
+    "source_name": "Morgan State — Computer Science",
+    "source_url": "https://www.morgan.edu/computer-science",
+    "international_only": false
+  }
+]
