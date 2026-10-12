@@ -1,0 +1,37 @@
+[
+  {
+    "id": "learn-recursion",
+    "title": "Recursion",
+    "category": "learning",
+    "text": "A recursive function solves a problem by calling itself on a smaller version of the same problem. Every recursive function needs a base case that stops the calls, and each call must move closer to that base case. Without a base case you get infinite recursion and a stack overflow. Example: factorial(n) returns 1 when n is 0, otherwise n times factorial(n - 1).",
+    "tags": ["recursion", "recursive", "base case", "function", "stack overflow", "algorithm"]
+  },
+  {
+    "id": "learn-big-o",
+    "title": "Big O notation",
+    "category": "learning",
+    "text": "Big O describes how an algorithm's running time or memory grows as the input size n grows. Looping once over n items is O(n), nested loops over n items are O(n squared), and binary search on sorted data is O(log n). It ignores constants and focuses on growth.",
+    "tags": ["big o", "complexity", "algorithm", "runtime", "performance", "loop"]
+  },
+  {
+    "id": "learn-debugging",
+    "title": "Debugging errors in your code",
+    "category": "learning",
+    "text": "Read the error message from the bottom up: it names the error type and the line where it happened. Reproduce the problem with the smallest input you can, print or log values to check your assumptions, and change one thing at a time. An IndexError means you used a position outside the list's range; remember indexes start at 0.",
+    "tags": ["debug", "error", "bug", "exception", "python", "index", "code", "stack trace"]
+  },
+  {
+    "id": "learn-data-structures",
+    "title": "Stacks, queues, and arrays",
+    "category": "learning",
+    "text": "An array stores items in order with fast access by index. A stack is last in, first out: you push and pop from the top. A queue is first in, first out: you add at the back and remove from the front. Choose the structure that matches how your data will be accessed.",
+    "tags": ["stack", "queue", "array", "data structure", "list", "algorithm"]
+  },
+  {
+    "id": "learn-study-tips",
+    "title": "Studying for programming exams",
+    "category": "learning",
+    "text": "Practice by writing code from scratch rather than only rereading notes. Work through past problems, trace code by hand to predict its output, and explain concepts out loud. Start several days ahead so you can review what you got wrong.",
+    "tags": ["study", "exam", "practice", "homework", "code", "tracing"]
+  }
+]

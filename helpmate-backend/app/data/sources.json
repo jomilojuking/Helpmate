@@ -1,0 +1,71 @@
+{
+  "sources": [
+    {
+      "url": "https://www.morgan.edu/center-for-academic-success-and-achievement/academic-advising/for-students",
+      "category": "advising",
+      "tags": ["advising", "advisor"]
+    },
+    {
+      "url": "https://www.morgan.edu/school-of-computer-mathematical-and-natural-sciences/students/scmns-advising/advising-form",
+      "category": "advising",
+      "tags": ["advising", "advisor", "scmns"]
+    },
+    {
+      "url": "https://morgan.edu/office-of-the-registrar/records-and-registration-services/registration",
+      "category": "advising",
+      "tags": ["registration", "register", "add", "drop", "withdraw"]
+    },
+    {
+      "url": "https://www.morgan.edu/office-of-the-registrar/priority-registration-time-ticket-groupings",
+      "category": "advising",
+      "tags": ["registration", "priority registration", "dates"]
+    },
+    {
+      "url": "https://www.morgan.edu/computer-science/degrees-and-programs/bs_computerscience",
+      "category": "advising",
+      "tags": ["computer science", "degree", "major", "tracks"]
+    },
+    {
+      "url": "https://catalog.morgan.edu/preview_degree_planner.php?catoid=28&poid=6521&returnto=2057&print",
+      "category": "advising",
+      "tags": ["computer science", "degree", "requirements", "courses", "electives", "catalog", "cosc"],
+      "fallback_file": "fallback/cs_bs_program.pdf"
+    },
+    {
+      "url": "https://catalog.morgan.edu/preview_degree_planner.php?catoid=28&poid=6630&print",
+      "category": "advising",
+      "tags": ["computer science", "sequence", "plan", "semester", "catalog", "cosc"],
+      "fallback_file": "fallback/cs_curriculum_sequence.pdf"
+    },
+    {
+      "url": "https://www.morgan.edu/computer-science",
+      "category": "support",
+      "tags": ["computer science", "department", "contact", "chair"]
+    },
+    {
+      "url": "https://www.morgan.edu/computer-science/current-students/sacs",
+      "category": "support",
+      "tags": ["club", "organization", "sacs", "acm"]
+    },
+    {
+      "url": "https://www.morgan.edu/international-student-and-faculty-services/employment",
+      "category": "support",
+      "tags": ["international", "oiss", "cpt", "opt", "f-1", "work"]
+    },
+    {
+      "url": "https://morgan.edu/finaid/scholarships",
+      "category": "support",
+      "tags": ["scholarship", "financial aid", "fafsa"]
+    },
+    {
+      "url": "https://www.morgan.edu/center-for-career-development/about-us/appointments-offered",
+      "category": "support",
+      "tags": ["career", "internship", "resume", "interview", "handshake", "grad school"]
+    },
+    {
+      "url": "https://morgan.edu/office-of-student-success-and-retention/tutoring-services",
+      "category": "support",
+      "tags": ["tutoring", "tutor", "casa"]
+    }
+  ]
+}
