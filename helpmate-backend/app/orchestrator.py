@@ -1,0 +1,60 @@
+"""Ties the pieces together: route -> agent -> response, with per-session memory."""
+from __future__ import annotations
+
+import threading
+import uuid
+from collections import deque
+from dataclasses import dataclass, field
+from typing import Deque, Dict, Optional, Tuple
+
+from .agents.base import BaseAgent
+from .router import QuestionRouter
+from .schemas import ChatResponse
+
+DISCLAIMER = (
+    "Helpmate shares approved Morgan State information to help you get started. "
+    "It does not replace your professors, advisors, or university staff."
+)
+
+
+@dataclass
+class Session:
+    history: Deque[Tuple[str, str]] = field(default_factory=lambda: deque(maxlen=12))
+    last_agent: Optional[str] = None
+
+
+class Orchestrator:
+    def __init__(self, router: QuestionRouter, agents: Dict[str, BaseAgent]):
+        self.router = router
+        self.agents = agents
+        self._sessions: Dict[str, Session] = {}
+        self._lock = threading.Lock()
+
+    def _get_session(self, session_id: str) -> Session:
+        with self._lock:
+            return self._sessions.setdefault(session_id, Session())
+
+    def handle(self, message: str, session_id: Optional[str] = None) -> ChatResponse:
+        session_id = session_id or uuid.uuid4().hex
+        session = self._get_session(session_id)
+
+        decision = self.router.route(message)
+        agent_name, confidence = decision.agent, decision.confidence
+        # Vague follow-ups ("can you give an example?") stay with the last agent.
+        if decision.total == 0 and session.last_agent:
+            agent_name = session.last_agent
+
+        reply = self.agents[agent_name].respond(message, list(session.history))
+
+        session.history.append(("Student", message))
+        session.history.append(("Helpmate", reply.answer))
+        session.last_agent = agent_name
+
+        return ChatResponse(
+            session_id=session_id,
+            agent=agent_name,
+            confidence=confidence,
+            answer=reply.answer,
+            sources=reply.sources,
+            disclaimer=DISCLAIMER,
+        )
