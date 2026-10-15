@@ -11,7 +11,7 @@
       "tags": ["advising", "advisor", "scmns"]
     },
     {
-      "url": "https://morgan.edu/office-of-the-registrar/records-and-registration-services/registration",
+      "url": "https://www.morgan.edu/office-of-the-registrar/records-and-registration-services/registration",
       "category": "advising",
       "tags": ["registration", "register", "add", "drop", "withdraw"]
     },
@@ -53,7 +53,7 @@
       "tags": ["international", "oiss", "cpt", "opt", "f-1", "work"]
     },
     {
-      "url": "https://morgan.edu/finaid/scholarships",
+      "url": "https://www.morgan.edu/finaid/scholarships",
       "category": "support",
       "tags": ["scholarship", "financial aid", "fafsa"]
     },
@@ -63,7 +63,7 @@
       "tags": ["career", "internship", "resume", "interview", "handshake", "grad school"]
     },
     {
-      "url": "https://morgan.edu/office-of-student-success-and-retention/tutoring-services",
+      "url": "https://www.morgan.edu/office-of-student-success-and-retention/tutoring-services",
       "category": "support",
       "tags": ["tutoring", "tutor", "casa"]
     }

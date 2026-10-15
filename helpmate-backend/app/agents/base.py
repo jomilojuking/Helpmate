@@ -14,7 +14,10 @@ SHARED_RULES = (
     "not sure and point the student to their academic advisor or the relevant "
     "campus office. Never invent course numbers, deadlines, policies, or links. "
     "You support students; you do not replace professors, advisors, or staff. "
-    "Keep answers short, friendly, and practical."
+    "Keep answers short, friendly, and practical. "
+    "Write plain text only, because the chat window does not render Markdown: "
+    "no asterisks, no # headings, no backticks. To list things, put each item on "
+    "its own line starting with a hyphen."
 )
 
 NO_ANSWER = (
@@ -49,16 +52,48 @@ class BaseAgent:
         if not hits:
             return AgentReply(NO_ANSWER, [])
         entries = [e for e, _ in hits]
-        sources = [
-            Source(title=e.title, url=e.url, verified=e.verified, fetched_at=e.fetched_at)
-            for e in entries
-        ]
 
         if self.llm is not None:
             answer = self.llm.generate(self.system_prompt, self._build_prompt(message, history, entries))
             if answer:
-                return AgentReply(answer, sources)
-        return AgentReply(self._compose_from_entries(entries), sources)
+                return AgentReply(answer, self._sources(entries))
+
+        # No language model (or it failed): quote the best passage(s) directly,
+        # and cite only the pages that were actually quoted.
+        quoted = self._pick_for_quote(entries)
+        return AgentReply(self._compose_from_entries(quoted), self._sources(quoted))
+
+    @staticmethod
+    def _sources(entries: List[Entry]) -> List[Source]:
+        """One source per page, labelled with the page's name. Several passages
+        from the same page would otherwise show up as repeated links."""
+        sources: List[Source] = []
+        seen = set()
+        for e in entries:
+            key = e.url or e.title
+            if key in seen:
+                continue
+            seen.add(key)
+            sources.append(
+                Source(
+                    title=e.page_title or e.title,
+                    url=e.url,
+                    verified=e.verified,
+                    fetched_at=e.fetched_at,
+                )
+            )
+        return sources
+
+    @staticmethod
+    def _pick_for_quote(entries: List[Entry]) -> List[Entry]:
+        """The best passage, plus the next best one only if it comes from a different page."""
+        chosen = [entries[0]]
+        for e in entries[1:]:
+            if len(chosen) == 2:
+                break
+            if e.url and all(e.url != c.url for c in chosen):
+                chosen.append(e)
+        return chosen
 
     @staticmethod
     def _build_prompt(message: str, history: Sequence[Tuple[str, str]], entries: List[Entry]) -> str:
@@ -72,11 +107,10 @@ class BaseAgent:
 
     @staticmethod
     def _compose_from_entries(entries: List[Entry]) -> str:
-        lines = ["Here's what I found:"]
-        for e in entries:
-            lines.append(f"\n{e.title}\n{e.text}")
-            if e.url:
-                lines.append(f"Source: {e.url}")
+        text = "\n\n".join(f"{e.title}\n{e.text}" for e in entries)
         if any(e.category != "learning" and not e.verified for e in entries):
-            lines.append("\nSome of this did not come from an official Morgan State page, so please confirm it before acting on it.")
-        return "\n".join(lines)
+            text += (
+                "\n\nSome of this did not come from an official Morgan State page, "
+                "so please confirm it before acting on it."
+            )
+        return text

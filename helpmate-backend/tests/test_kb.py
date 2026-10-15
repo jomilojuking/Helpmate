@@ -41,6 +41,12 @@ def test_learning_entries_rank_on_topic(built):
     assert top.id == "learn-recursion"
 
 
+def test_a_stray_number_does_not_match_anything(built):
+    kb = make_kb(built)
+    assert kb.search("1", ["learning"]) == []
+    assert kb.search("<img src=x onerror=alert(1)> hello", ["learning"]) == []
+
+
 def test_empty_or_stopword_query_returns_nothing(built):
     kb = make_kb(built)
     assert kb.search("") == []

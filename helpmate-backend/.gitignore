@@ -1,0 +1,7 @@
+__pycache__/
+*.pyc
+.venv/
+.env
+.pytest_cache/
+app/data/feedback.jsonl
+app/data/*.tmp
