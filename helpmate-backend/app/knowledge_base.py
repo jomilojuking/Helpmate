@@ -19,6 +19,7 @@ from typing import Callable, Dict, Iterable, List, Optional, Sequence, Tuple
 from .ingest.cache import load_cache
 
 _TOKEN_RE = re.compile(r"[a-z0-9+#]+")
+_APOSTROPHES = re.compile(r"['’]")
 _STOPWORDS = frozenset(
     "a an and are as at be but by can do does for from how i if in is it me my "
     "of on or so that the their there this to was we what when where which who "
@@ -58,10 +59,15 @@ def normalize_token(tok: str) -> str:
 
 
 def tokenize(text: str, drop_stopwords: bool = True) -> List[str]:
+    # A lone digit ("1", "2") means nothing by itself but appears in many pages
+    # ("3 credits", "n - 1"), so it only produced false matches.
+    # Drop apostrophes first so "what's" is one word, not "what" + a stray "s"
+    # that would match every "list's" and "student's" on the site.
+    text = _APOSTROPHES.sub("", text.lower())
     return [
         normalize_token(t)
-        for t in _TOKEN_RE.findall(text.lower())
-        if not (drop_stopwords and t in _STOPWORDS)
+        for t in _TOKEN_RE.findall(text)
+        if not (drop_stopwords and (t in _STOPWORDS or (len(t) == 1 and t.isdigit())))
     ]
 
 
@@ -75,6 +81,7 @@ class Entry:
     url: Optional[str] = None
     verified: bool = False            # True when pulled from an official morgan.edu page
     fetched_at: Optional[str] = None  # when the page was last read
+    page_title: Optional[str] = None  # name of the whole page, used as the source link label
 
 
 _FIELDS = {f.name for f in dataclasses.fields(Entry)}

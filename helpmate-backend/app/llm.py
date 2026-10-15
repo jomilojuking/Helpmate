@@ -19,7 +19,9 @@ class AnthropicLLM:
     def __init__(self, api_key: str, model: str, max_tokens: int):
         import anthropic  # imported lazily so tests don't require it
 
-        self._client = anthropic.Anthropic(api_key=api_key)
+        # The chat page gives up after 60 seconds, so fail well before that
+        # and fall back to the quoted passages instead of leaving it hanging.
+        self._client = anthropic.Anthropic(api_key=api_key, timeout=25.0, max_retries=1)
         self._model = model
         self._max_tokens = max_tokens
 

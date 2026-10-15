@@ -30,7 +30,10 @@ def test_answer_comes_from_the_ingested_page_and_cites_it(client):
     assert body["agent"] == "advising"
     assert body["sources"][0]["url"] == URL_ADV
     assert body["sources"][0]["verified"] is True and body["sources"][0]["fetched_at"]
-    assert "Source: " + URL_ADV in body["answer"]
+    # The chat page shows the links itself, so the answer text must not repeat raw URLs.
+    assert "Source:" not in body["answer"] and "http" not in body["answer"]
+    urls = [x["url"] for x in body["sources"]]
+    assert len(urls) == len(set(urls))
 
 
 def test_support_question_uses_support_pages(client):
@@ -100,3 +103,32 @@ def test_feedback_is_recorded(client):
 def test_feedback_rating_validated(client):
     c, _ = client
     assert c.post("/feedback", json={"session_id": "abc", "rating": 9}).status_code == 422
+
+
+def test_cors_allows_any_local_port(built):
+    c = TestClient(create_app(replace(built, cors_origins=["http://localhost:3000"])))
+    for origin in ("http://127.0.0.1:5500", "http://localhost:8080"):
+        r = c.options("/chat", headers={
+            "Origin": origin,
+            "Access-Control-Request-Method": "POST",
+            "Access-Control-Request-Headers": "content-type",
+        })
+        assert r.status_code == 200 and r.headers["access-control-allow-origin"] == origin
+    r = c.options("/chat", headers={
+        "Origin": "http://evil.example.com",
+        "Access-Control-Request-Method": "POST",
+    })
+    assert "access-control-allow-origin" not in r.headers
+
+
+def test_out_of_scope_question_with_apostrophe_finds_nothing(client):
+    c, _ = client
+    body = c.post("/chat", json={"message": "What's the cafeteria menu?"}).json()
+    assert body["sources"] == [] and "advisor" in body["answer"].lower()
+
+
+def test_sources_use_page_titles_and_are_deduped(client):
+    c, _ = client
+    body = c.post("/chat", json={"message": "How do I register for classes and advising?"}).json()
+    titles = [s["title"] for s in body["sources"]]
+    assert all(" - " not in t and "(part" not in t for t in titles if t != "Recursion")

@@ -68,6 +68,7 @@ def build_entries(src: Source, title: str, sections: List[Section], fetched_at: 
                     url=src.url,
                     verified=official,
                     fetched_at=fetched_at,
+                    page_title=page,
                 )
             )
     return entries
