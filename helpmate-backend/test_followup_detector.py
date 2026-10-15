@@ -1,7 +1,7 @@
 
 """Automated tests for Helpmate's follow-up question detector."""
 
-from followup_detector import is_followup_question
+from app.followup_detector import is_followup_question
 
 
 def test_common_followups():
