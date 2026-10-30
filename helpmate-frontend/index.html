@@ -1,0 +1,140 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Helpmate | Morgan State</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="app">
+        <aside class="sidebar">
+            <div class="brand">
+                <div class="logo">H</div>
+                <div>
+                    <h2>Helpmate</h2>
+                    <p>Morgan CS Assistant</p>
+                </div>
+            </div>
+
+            <button class="new-chat" id="newChat">+ New conversation</button>
+
+            <p class="section-label">STUDENT SUPPORT</p>
+
+            <button class="nav-item active" data-prompt="What can Helpmate help me with?">
+                <span>✦</span> Ask Helpmate
+            </button>
+
+            <button class="nav-item" data-prompt="Where can I find academic advising at Morgan State?">
+                <span>⌂</span> Academic advising
+            </button>
+
+            <button class="nav-item" data-prompt="Where can I find tutoring at Morgan State?">
+                <span>◇</span> Tutoring and support
+            </button>
+
+            <button class="nav-item" data-prompt="Explain Big O notation in simple terms.">
+                <span>⌘</span> Learn computer science
+            </button>
+
+            <div class="sidebar-bottom">
+                <strong>Here to help</strong>
+                <p>Find resources, get academic guidance, and learn computer science concepts.</p>
+                <small>A student support project for Morgan State University.</small>
+            </div>
+        </aside>
+
+        <main class="main">
+            <header class="topbar">
+                <div>
+                    <p class="eyebrow">MORGAN STATE UNIVERSITY</p>
+                    <h3>Student Support</h3>
+                </div>
+
+                <div class="connection" id="connection">
+                    <span class="status-dot"></span>
+                    <span id="connectionText">Checking connection...</span>
+                </div>
+            </header>
+
+            <section class="chat-area">
+                <div class="welcome" id="welcome">
+                    <div class="welcome-icon">✦</div>
+                    <p class="eyebrow">YOUR CAMPUS COMPANION</p>
+                    <h1>Hi there! What can<br>
+                        <span>Helpmate</span> help with?
+                    </h1>
+                    <p class="welcome-text">
+                        Ask a question about academic planning, campus resources,
+                        or a computer science topic. We'll help you find a place to start.
+                    </p>
+
+                    <div class="suggestions">
+                        <button class="suggestion" data-prompt="What should I know when planning my computer science courses?">
+                            <span class="suggestion-icon blue">▤</span>
+                            <span>
+                                <strong>Academic advising</strong>
+                                <small>Courses and planning</small>
+                            </span>
+                            <span class="arrow">↗</span>
+                        </button>
+
+                        <button class="suggestion" data-prompt="Where can I find tutoring or academic support?">
+                            <span class="suggestion-icon yellow">⌂</span>
+                            <span>
+                                <strong>Find support</strong>
+                                <small>Resources and tutoring</small>
+                            </span>
+                            <span class="arrow">↗</span>
+                        </button>
+
+                        <button class="suggestion" data-prompt="Explain recursion in beginner-friendly terms.">
+                            <span class="suggestion-icon purple">⌘</span>
+                            <span>
+                                <strong>Learn a CS concept</strong>
+                                <small>Understand a topic</small>
+                            </span>
+                            <span class="arrow">↗</span>
+                        </button>
+
+                        <button class="suggestion" data-prompt="What kinds of questions can I ask Helpmate?">
+                            <span class="suggestion-icon green">✦</span>
+                            <span>
+                                <strong>Explore Helpmate</strong>
+                                <small>See how it can help</small>
+                            </span>
+                            <span class="arrow">↗</span>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="messages" id="messages" aria-live="polite"></div>
+            </section>
+
+            <section class="composer-area">
+                <form class="composer" id="chatForm">
+                    <textarea
+                        id="messageInput"
+                        rows="1"
+                        placeholder="Ask Helpmate a question..."
+                        aria-label="Ask Helpmate a question"
+                    ></textarea>
+
+                    <button class="send-button" id="sendButton" type="submit" aria-label="Send">
+                        ↑
+                    </button>
+                </form>
+
+                <p class="footer-note">
+                    Helpmate can make mistakes. Confirm important academic decisions with your advisor.
+                </p>
+
+                <div id="errorMessage" class="error-message" hidden></div>
+            </section>
+        </main>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
