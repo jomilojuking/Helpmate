@@ -47,11 +47,15 @@ class BaseAgent:
     def system_prompt(self) -> str:
         return f"{SHARED_RULES}\n\n{self.role_prompt}"
 
+    def _retrieve(self, message: str):
+        """Find the passages for a question. Agents can override this."""
+        return self.kb.search(self._search_query(message), self.categories, self.top_k)
+
     def _search_query(self, message: str) -> str:
         """What to search for. Agents can override this to clean up the query."""
         return message
     def respond(self, message: str, history: Sequence[Tuple[str, str]] = ()) -> AgentReply:
-        hits = self.kb.search(self._search_query(message), self.categories, self.top_k)
+        hits = self._retrieve(message)
         if not hits:
             return AgentReply(NO_ANSWER, [])
         entries = [e for e, _ in hits]
