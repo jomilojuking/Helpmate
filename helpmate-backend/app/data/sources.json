@@ -66,6 +66,16 @@
       "url": "https://www.morgan.edu/office-of-student-success-and-retention/tutoring-services",
       "category": "support",
       "tags": ["tutoring", "tutor", "casa"]
+    },
+    {
+      "url": "https://www.morgan.edu/Documents/ADMINISTRATION/CENTERS/CASA/AcademicAdvisingManual-Revised08262020.pdf",
+      "category": "advising",
+      "tags": ["retake", "repeat", "repeating", "failed", "fail", "gpa", "prerequisite", "prerequisites", "register", "graduation", "graduate on time", "satisfactory academic progress", "probation", "credit load", "advising manual"]
+    },
+    {
+      "url": "https://morgan.edu/office-of-the-registrar/records-and-registration-services/graduation/requirements",
+      "category": "advising",
+      "tags": ["graduation", "graduate", "apply for graduation", "120 credits", "clearance", "commencement", "missing credits", "on time"]
     }
   ]
 }

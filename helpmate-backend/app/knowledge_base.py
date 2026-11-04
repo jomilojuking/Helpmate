@@ -40,6 +40,11 @@ SYNONYMS: Dict[str, List[str]] = {
     "senior": ["fourth"],
     "gpa": ["average", "cumulative"],
     "graduate": ["graduation"],
+    "retake": ["repeat", "repeating", "repeated"],
+    "retaking": ["repeat", "repeating", "repeated"],
+    "failed": ["repeat", "repeating", "repeated"],
+    "fail": ["repeat", "repeating", "repeated"],
+    "failing": ["repeat", "repeating", "repeated"],
 }
 
 
