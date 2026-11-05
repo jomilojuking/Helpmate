@@ -39,7 +39,7 @@ def _url_words(url: str) -> List[str]:
 
 
 def build_entries(src: Source, title: str, sections: List[Section], fetched_at: str) -> List[Entry]:
-    page = clean_title(title) or slugify(src.url)
+    page = src.title or clean_title(title) or slugify(src.url)
     host = (urlparse(src.url).hostname or "").lower()
     official = host == "morgan.edu" or host.endswith(".morgan.edu")
     base_tags = list(dict.fromkeys(src.tags + _url_words(src.url)))

@@ -69,6 +69,7 @@
     },
     {
       "url": "https://www.morgan.edu/Documents/ADMINISTRATION/CENTERS/CASA/AcademicAdvisingManual-Revised08262020.pdf",
+      "title": "Morgan State Academic Advising Manual",
       "category": "advising",
       "tags": ["retake", "repeat", "repeating", "failed", "fail", "gpa", "prerequisite", "prerequisites", "register", "graduation", "graduate on time", "satisfactory academic progress", "probation", "credit load", "advising manual"]
     },
@@ -76,6 +77,288 @@
       "url": "https://morgan.edu/office-of-the-registrar/records-and-registration-services/graduation/requirements",
       "category": "advising",
       "tags": ["graduation", "graduate", "apply for graduation", "120 credits", "clearance", "commencement", "missing credits", "on time"]
+    },
+    {
+      "url": "https://lbssbnprod.morgan.edu/nprod/bwckctlg.p_disp_course_detail?cat_term_in=202630&subj_code_in=COSC&crse_numb_in=111",
+      "title": "COSC 111 - Introduction to Computer Science I (course details)",
+      "category": "advising",
+      "tags": [
+        "prerequisite",
+        "prerequisites",
+        "course",
+        "cosc",
+        "cosc 111",
+        "sequence"
+      ]
+    },
+    {
+      "url": "https://lbssbnprod.morgan.edu/nprod/bwckctlg.p_disp_course_detail?cat_term_in=202630&subj_code_in=COSC&crse_numb_in=112",
+      "title": "COSC 112 - Introduction to Computer Science II (course details)",
+      "category": "advising",
+      "tags": [
+        "prerequisite",
+        "prerequisites",
+        "course",
+        "cosc",
+        "cosc 112",
+        "sequence"
+      ]
+    },
+    {
+      "url": "https://lbssbnprod.morgan.edu/nprod/bwckctlg.p_disp_course_detail?cat_term_in=202630&subj_code_in=COSC&crse_numb_in=201",
+      "title": "COSC 201 - Computer Ethics (course details)",
+      "category": "advising",
+      "tags": [
+        "prerequisite",
+        "prerequisites",
+        "course",
+        "cosc",
+        "cosc 201",
+        "sequence"
+      ]
+    },
+    {
+      "url": "https://lbssbnprod.morgan.edu/nprod/bwckctlg.p_disp_course_detail?cat_term_in=202630&subj_code_in=COSC&crse_numb_in=220",
+      "title": "COSC 220 - Data Structures and Algorithms (course details)",
+      "category": "advising",
+      "tags": [
+        "prerequisite",
+        "prerequisites",
+        "course",
+        "cosc",
+        "cosc 220",
+        "sequence"
+      ]
+    },
+    {
+      "url": "https://lbssbnprod.morgan.edu/nprod/bwckctlg.p_disp_course_detail?cat_term_in=202630&subj_code_in=COSC&crse_numb_in=241",
+      "title": "COSC 241 - Computer Systems and Digital Logic (course details)",
+      "category": "advising",
+      "tags": [
+        "prerequisite",
+        "prerequisites",
+        "course",
+        "cosc",
+        "cosc 241",
+        "sequence"
+      ]
+    },
+    {
+      "url": "https://lbssbnprod.morgan.edu/nprod/bwckctlg.p_disp_course_detail?cat_term_in=202630&subj_code_in=COSC&crse_numb_in=281",
+      "title": "COSC 281 - Discrete Structure (course details)",
+      "category": "advising",
+      "tags": [
+        "prerequisite",
+        "prerequisites",
+        "course",
+        "cosc",
+        "cosc 281",
+        "sequence"
+      ]
+    },
+    {
+      "url": "https://lbssbnprod.morgan.edu/nprod/bwckctlg.p_disp_course_detail?cat_term_in=202630&subj_code_in=COSC&crse_numb_in=349",
+      "title": "COSC 349 - Computer Networks (course details)",
+      "category": "advising",
+      "tags": [
+        "prerequisite",
+        "prerequisites",
+        "course",
+        "cosc",
+        "cosc 349",
+        "sequence"
+      ]
+    },
+    {
+      "url": "https://lbssbnprod.morgan.edu/nprod/bwckctlg.p_disp_course_detail?cat_term_in=202630&subj_code_in=COSC&crse_numb_in=351",
+      "title": "COSC 351 - Cybersecurity (course details)",
+      "category": "advising",
+      "tags": [
+        "prerequisite",
+        "prerequisites",
+        "course",
+        "cosc",
+        "cosc 351",
+        "sequence"
+      ]
+    },
+    {
+      "url": "https://lbssbnprod.morgan.edu/nprod/bwckctlg.p_disp_course_detail?cat_term_in=202630&subj_code_in=COSC&crse_numb_in=352",
+      "title": "COSC 352 - Organization of Programming Languages (course details)",
+      "category": "advising",
+      "tags": [
+        "prerequisite",
+        "prerequisites",
+        "course",
+        "cosc",
+        "cosc 352",
+        "sequence"
+      ]
+    },
+    {
+      "url": "https://lbssbnprod.morgan.edu/nprod/bwckctlg.p_disp_course_detail?cat_term_in=202630&subj_code_in=COSC&crse_numb_in=354",
+      "title": "COSC 354 - Operating Systems (course details)",
+      "category": "advising",
+      "tags": [
+        "prerequisite",
+        "prerequisites",
+        "course",
+        "cosc",
+        "cosc 354",
+        "sequence"
+      ]
+    },
+    {
+      "url": "https://lbssbnprod.morgan.edu/nprod/bwckctlg.p_disp_course_detail?cat_term_in=202630&subj_code_in=COSC&crse_numb_in=458",
+      "title": "COSC 458 - Software Engineering (course details)",
+      "category": "advising",
+      "tags": [
+        "prerequisite",
+        "prerequisites",
+        "course",
+        "cosc",
+        "cosc 458",
+        "sequence"
+      ]
+    },
+    {
+      "url": "https://lbssbnprod.morgan.edu/nprod/bwckctlg.p_disp_course_detail?cat_term_in=202630&subj_code_in=COSC&crse_numb_in=459",
+      "title": "COSC 459 - Database Design (course details)",
+      "category": "advising",
+      "tags": [
+        "prerequisite",
+        "prerequisites",
+        "course",
+        "cosc",
+        "cosc 459",
+        "sequence"
+      ]
+    },
+    {
+      "url": "https://lbssbnprod.morgan.edu/nprod/bwckctlg.p_disp_course_detail?cat_term_in=202630&subj_code_in=COSC&crse_numb_in=490",
+      "title": "COSC 490 - Senior Project (course details)",
+      "category": "advising",
+      "tags": [
+        "prerequisite",
+        "prerequisites",
+        "course",
+        "cosc",
+        "cosc 490",
+        "sequence"
+      ]
+    },
+    {
+      "url": "https://lbssbnprod.morgan.edu/nprod/bwckctlg.p_disp_course_detail?cat_term_in=202630&subj_code_in=MATH&crse_numb_in=241",
+      "title": "MATH 241 - Calculus I (course details)",
+      "category": "advising",
+      "tags": [
+        "prerequisite",
+        "prerequisites",
+        "course",
+        "math",
+        "math 241",
+        "sequence"
+      ]
+    },
+    {
+      "url": "https://lbssbnprod.morgan.edu/nprod/bwckctlg.p_disp_course_detail?cat_term_in=202630&subj_code_in=MATH&crse_numb_in=242",
+      "title": "MATH 242 - Calculus II (course details)",
+      "category": "advising",
+      "tags": [
+        "prerequisite",
+        "prerequisites",
+        "course",
+        "math",
+        "math 242",
+        "sequence"
+      ]
+    },
+    {
+      "url": "https://lbssbnprod.morgan.edu/nprod/bwckctlg.p_disp_course_detail?cat_term_in=202630&subj_code_in=MATH&crse_numb_in=312",
+      "title": "MATH 312 - Linear Algebra I (course details)",
+      "category": "advising",
+      "tags": [
+        "prerequisite",
+        "prerequisites",
+        "course",
+        "math",
+        "math 312",
+        "sequence"
+      ]
+    },
+    {
+      "url": "https://lbssbnprod.morgan.edu/nprod/bwckctlg.p_disp_course_detail?cat_term_in=202630&subj_code_in=MATH&crse_numb_in=331",
+      "title": "MATH 331 - Applied Probability and Statistics (course details)",
+      "category": "advising",
+      "tags": [
+        "prerequisite",
+        "prerequisites",
+        "course",
+        "math",
+        "math 331",
+        "sequence"
+      ]
+    },
+    {
+      "url": "https://www.morgan.edu/oisfs",
+      "title": "Office of International Students & Scholars (OISS)",
+      "category": "support",
+      "tags": [
+        "international",
+        "oiss",
+        "visa",
+        "f-1"
+      ]
+    },
+    {
+      "url": "https://www.morgan.edu/international-students-and-scholars-(oiss)/f1-basics",
+      "title": "F-1 Basics (OISS)",
+      "category": "support",
+      "tags": [
+        "international",
+        "f-1",
+        "f1",
+        "status",
+        "i-20",
+        "sevis"
+      ]
+    },
+    {
+      "url": "https://www.morgan.edu/international-students-and-scholars-(oiss)/admission-steps-for-international-students",
+      "title": "Admission Steps for International Students (OISS)",
+      "category": "support",
+      "tags": [
+        "international",
+        "admission",
+        "apply",
+        "i-20"
+      ]
+    },
+    {
+      "url": "https://www.morgan.edu/international-students-and-scholars-(oiss)/faqs/travel-and-re-entry-for-f-1-visa-holders",
+      "title": "Travel and Re-Entry for F-1 Visa Holders (OISS)",
+      "category": "support",
+      "tags": [
+        "international",
+        "travel",
+        "re-entry",
+        "reentry",
+        "visa",
+        "f-1"
+      ]
+    },
+    {
+      "url": "https://www.morgan.edu/international-students-and-scholars-(oiss)/faqs/renewing-your-f-1-visa-stamp-at-the-us-embassy",
+      "title": "Renewing Your F-1 Visa Stamp (OISS)",
+      "category": "support",
+      "tags": [
+        "international",
+        "visa",
+        "renew",
+        "stamp",
+        "embassy",
+        "f-1"
+      ]
     }
   ]
 }

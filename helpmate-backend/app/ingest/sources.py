@@ -13,6 +13,7 @@ class Source:
     tags: List[str] = field(default_factory=list)
     selector: Optional[str] = None     # CSS selector for the main content, if the default guess is wrong
     fallback_file: Optional[str] = None  # saved copy of the page (e.g. a PDF) used if the live fetch fails
+    title: Optional[str] = None        # NEW: readable name for this page; defaults to the page's own <title>
 
 
 def load_sources(path: Path) -> List[Source]:
@@ -30,6 +31,7 @@ def load_sources(path: Path) -> List[Source]:
                 tags=item.get("tags", []),
                 selector=item.get("selector"),
                 fallback_file=fb,
+                title=item.get("title"),  # NEW
             )
         )
     return sources
