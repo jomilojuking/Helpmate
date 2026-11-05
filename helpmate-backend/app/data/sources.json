@@ -359,6 +359,370 @@
         "embassy",
         "f-1"
       ]
+    },
+    {
+      "url": "https://lbssbnprod.morgan.edu/nprod/bwckctlg.p_disp_course_detail?cat_term_in=202630&subj_code_in=COSC&crse_numb_in=210",
+      "title": "COSC 210 - Quantum Mechanics for Computer Scientists (course details)",
+      "category": "advising",
+      "tags": [
+        "prerequisite",
+        "prerequisites",
+        "course",
+        "cosc",
+        "cosc 210",
+        "elective"
+      ]
+    },
+    {
+      "url": "https://lbssbnprod.morgan.edu/nprod/bwckctlg.p_disp_course_detail?cat_term_in=202630&subj_code_in=COSC&crse_numb_in=215",
+      "title": "COSC 215 - Quantum Computing I (course details)",
+      "category": "advising",
+      "tags": [
+        "prerequisite",
+        "prerequisites",
+        "course",
+        "cosc",
+        "cosc 215",
+        "elective"
+      ]
+    },
+    {
+      "url": "https://lbssbnprod.morgan.edu/nprod/bwckctlg.p_disp_course_detail?cat_term_in=202630&subj_code_in=COSC&crse_numb_in=238",
+      "title": "COSC 238 - Object Oriented Programming (course details)",
+      "category": "advising",
+      "tags": [
+        "prerequisite",
+        "prerequisites",
+        "course",
+        "cosc",
+        "cosc 238",
+        "elective"
+      ]
+    },
+    {
+      "url": "https://lbssbnprod.morgan.edu/nprod/bwckctlg.p_disp_course_detail?cat_term_in=202630&subj_code_in=COSC&crse_numb_in=239",
+      "title": "COSC 239 - Java Programming (course details)",
+      "category": "advising",
+      "tags": [
+        "prerequisite",
+        "prerequisites",
+        "course",
+        "cosc",
+        "cosc 239",
+        "elective"
+      ]
+    },
+    {
+      "url": "https://lbssbnprod.morgan.edu/nprod/bwckctlg.p_disp_course_detail?cat_term_in=202630&subj_code_in=COSC&crse_numb_in=243",
+      "title": "COSC 243 - Computer Organization and Architecture (course details)",
+      "category": "advising",
+      "tags": [
+        "prerequisite",
+        "prerequisites",
+        "course",
+        "cosc",
+        "cosc 243",
+        "elective"
+      ]
+    },
+    {
+      "url": "https://lbssbnprod.morgan.edu/nprod/bwckctlg.p_disp_course_detail?cat_term_in=202630&subj_code_in=COSC&crse_numb_in=251",
+      "title": "COSC 251 - Introduction to Data Science (course details)",
+      "category": "advising",
+      "tags": [
+        "prerequisite",
+        "prerequisites",
+        "course",
+        "cosc",
+        "cosc 251",
+        "elective"
+      ]
+    },
+    {
+      "url": "https://lbssbnprod.morgan.edu/nprod/bwckctlg.p_disp_course_detail?cat_term_in=202630&subj_code_in=COSC&crse_numb_in=310",
+      "title": "COSC 310 - Applied Quantum Technologies (course details)",
+      "category": "advising",
+      "tags": [
+        "prerequisite",
+        "prerequisites",
+        "course",
+        "cosc",
+        "cosc 310",
+        "elective"
+      ]
+    },
+    {
+      "url": "https://lbssbnprod.morgan.edu/nprod/bwckctlg.p_disp_course_detail?cat_term_in=202630&subj_code_in=COSC&crse_numb_in=315",
+      "title": "COSC 315 - Quantum Computing II (course details)",
+      "category": "advising",
+      "tags": [
+        "prerequisite",
+        "prerequisites",
+        "course",
+        "cosc",
+        "cosc 315",
+        "elective"
+      ]
+    },
+    {
+      "url": "https://lbssbnprod.morgan.edu/nprod/bwckctlg.p_disp_course_detail?cat_term_in=202630&subj_code_in=COSC&crse_numb_in=320",
+      "title": "COSC 320 - Algorithm Design and Analysis (course details)",
+      "category": "advising",
+      "tags": [
+        "prerequisite",
+        "prerequisites",
+        "course",
+        "cosc",
+        "cosc 320",
+        "elective"
+      ]
+    },
+    {
+      "url": "https://lbssbnprod.morgan.edu/nprod/bwckctlg.p_disp_course_detail?cat_term_in=202630&subj_code_in=COSC&crse_numb_in=323",
+      "title": "COSC 323 - Introduction to Cryptography (course details)",
+      "category": "advising",
+      "tags": [
+        "prerequisite",
+        "prerequisites",
+        "course",
+        "cosc",
+        "cosc 323",
+        "elective"
+      ]
+    },
+    {
+      "url": "https://lbssbnprod.morgan.edu/nprod/bwckctlg.p_disp_course_detail?cat_term_in=202630&subj_code_in=COSC&crse_numb_in=332",
+      "title": "COSC 332 - Introduction to Game Design and Development (course details)",
+      "category": "advising",
+      "tags": [
+        "prerequisite",
+        "prerequisites",
+        "course",
+        "cosc",
+        "cosc 332",
+        "elective"
+      ]
+    },
+    {
+      "url": "https://lbssbnprod.morgan.edu/nprod/bwckctlg.p_disp_course_detail?cat_term_in=202630&subj_code_in=COSC&crse_numb_in=338",
+      "title": "COSC 338 - Mobile App Design & Development (course details)",
+      "category": "advising",
+      "tags": [
+        "prerequisite",
+        "prerequisites",
+        "course",
+        "cosc",
+        "cosc 338",
+        "elective"
+      ]
+    },
+    {
+      "url": "https://lbssbnprod.morgan.edu/nprod/bwckctlg.p_disp_course_detail?cat_term_in=202630&subj_code_in=COSC&crse_numb_in=345",
+      "title": "COSC 345 - Introduction to High Performance Computing (course details)",
+      "category": "advising",
+      "tags": [
+        "prerequisite",
+        "prerequisites",
+        "course",
+        "cosc",
+        "cosc 345",
+        "elective"
+      ]
+    },
+    {
+      "url": "https://lbssbnprod.morgan.edu/nprod/bwckctlg.p_disp_course_detail?cat_term_in=202630&subj_code_in=COSC&crse_numb_in=358",
+      "title": "COSC 358 - Network Security Fundamentals (course details)",
+      "category": "advising",
+      "tags": [
+        "prerequisite",
+        "prerequisites",
+        "course",
+        "cosc",
+        "cosc 358",
+        "elective"
+      ]
+    },
+    {
+      "url": "https://lbssbnprod.morgan.edu/nprod/bwckctlg.p_disp_course_detail?cat_term_in=202630&subj_code_in=COSC&crse_numb_in=383",
+      "title": "COSC 383 - Numerical Methods and Programming (course details)",
+      "category": "advising",
+      "tags": [
+        "prerequisite",
+        "prerequisites",
+        "course",
+        "cosc",
+        "cosc 383",
+        "elective"
+      ]
+    },
+    {
+      "url": "https://lbssbnprod.morgan.edu/nprod/bwckctlg.p_disp_course_detail?cat_term_in=202630&subj_code_in=COSC&crse_numb_in=385",
+      "title": "COSC 385 - Theory of Languages and Automata (course details)",
+      "category": "advising",
+      "tags": [
+        "prerequisite",
+        "prerequisites",
+        "course",
+        "cosc",
+        "cosc 385",
+        "elective"
+      ]
+    },
+    {
+      "url": "https://lbssbnprod.morgan.edu/nprod/bwckctlg.p_disp_course_detail?cat_term_in=202630&subj_code_in=COSC&crse_numb_in=386",
+      "title": "COSC 386 - Introduction to Quantum Computing (course details)",
+      "category": "advising",
+      "tags": [
+        "prerequisite",
+        "prerequisites",
+        "course",
+        "cosc",
+        "cosc 386",
+        "elective"
+      ]
+    },
+    {
+      "url": "https://lbssbnprod.morgan.edu/nprod/bwckctlg.p_disp_course_detail?cat_term_in=202630&subj_code_in=COSC&crse_numb_in=410",
+      "title": "COSC 410 - Quantum Cryptography (course details)",
+      "category": "advising",
+      "tags": [
+        "prerequisite",
+        "prerequisites",
+        "course",
+        "cosc",
+        "cosc 410",
+        "elective"
+      ]
+    },
+    {
+      "url": "https://lbssbnprod.morgan.edu/nprod/bwckctlg.p_disp_course_detail?cat_term_in=202630&subj_code_in=COSC&crse_numb_in=415",
+      "title": "COSC 415 - Capstone in Quantum Information Science (course details)",
+      "category": "advising",
+      "tags": [
+        "prerequisite",
+        "prerequisites",
+        "course",
+        "cosc",
+        "cosc 415",
+        "elective"
+      ]
+    },
+    {
+      "url": "https://lbssbnprod.morgan.edu/nprod/bwckctlg.p_disp_course_detail?cat_term_in=202630&subj_code_in=COSC&crse_numb_in=460",
+      "title": "COSC 460 - Computer Graphics (course details)",
+      "category": "advising",
+      "tags": [
+        "prerequisite",
+        "prerequisites",
+        "course",
+        "cosc",
+        "cosc 460",
+        "elective"
+      ]
+    },
+    {
+      "url": "https://lbssbnprod.morgan.edu/nprod/bwckctlg.p_disp_course_detail?cat_term_in=202630&subj_code_in=COSC&crse_numb_in=470",
+      "title": "COSC 470 - Artificial Intelligence (course details)",
+      "category": "advising",
+      "tags": [
+        "prerequisite",
+        "prerequisites",
+        "course",
+        "cosc",
+        "cosc 470",
+        "elective"
+      ]
+    },
+    {
+      "url": "https://lbssbnprod.morgan.edu/nprod/bwckctlg.p_disp_course_detail?cat_term_in=202630&subj_code_in=COSC&crse_numb_in=472",
+      "title": "COSC 472 - Introduction to Machine Learning (course details)",
+      "category": "advising",
+      "tags": [
+        "prerequisite",
+        "prerequisites",
+        "course",
+        "cosc",
+        "cosc 472",
+        "elective"
+      ]
+    },
+    {
+      "url": "https://lbssbnprod.morgan.edu/nprod/bwckctlg.p_disp_course_detail?cat_term_in=202630&subj_code_in=COSC&crse_numb_in=474",
+      "title": "COSC 474 - Artificial Intelligence in Cybersecurity (course details)",
+      "category": "advising",
+      "tags": [
+        "prerequisite",
+        "prerequisites",
+        "course",
+        "cosc",
+        "cosc 474",
+        "elective"
+      ]
+    },
+    {
+      "url": "https://lbssbnprod.morgan.edu/nprod/bwckctlg.p_disp_course_detail?cat_term_in=202630&subj_code_in=COSC&crse_numb_in=480",
+      "title": "COSC 480 - Introduction to Image Processing and Analysis (course details)",
+      "category": "advising",
+      "tags": [
+        "prerequisite",
+        "prerequisites",
+        "course",
+        "cosc",
+        "cosc 480",
+        "elective"
+      ]
+    },
+    {
+      "url": "https://lbssbnprod.morgan.edu/nprod/bwckctlg.p_disp_course_detail?cat_term_in=202630&subj_code_in=COSC&crse_numb_in=486",
+      "title": "COSC 486 - Applied Quantum Computing (course details)",
+      "category": "advising",
+      "tags": [
+        "prerequisite",
+        "prerequisites",
+        "course",
+        "cosc",
+        "cosc 486",
+        "elective"
+      ]
+    },
+    {
+      "url": "https://lbssbnprod.morgan.edu/nprod/bwckctlg.p_disp_course_detail?cat_term_in=202630&subj_code_in=COSC&crse_numb_in=491",
+      "title": "COSC 491 - Special Topics in Computer Science (course details)",
+      "category": "advising",
+      "tags": [
+        "prerequisite",
+        "prerequisites",
+        "course",
+        "cosc",
+        "cosc 491",
+        "elective"
+      ]
+    },
+    {
+      "url": "https://lbssbnprod.morgan.edu/nprod/bwckctlg.p_disp_course_detail?cat_term_in=202630&subj_code_in=COSC&crse_numb_in=498",
+      "title": "COSC 498 - Senior Internship (course details)",
+      "category": "advising",
+      "tags": [
+        "prerequisite",
+        "prerequisites",
+        "course",
+        "cosc",
+        "cosc 498",
+        "elective"
+      ]
+    },
+    {
+      "url": "https://lbssbnprod.morgan.edu/nprod/bwckctlg.p_disp_course_detail?cat_term_in=202630&subj_code_in=COSC&crse_numb_in=499",
+      "title": "COSC 499 - Senior Research or Teaching/Tutorial Assistantship (course details)",
+      "category": "advising",
+      "tags": [
+        "prerequisite",
+        "prerequisites",
+        "course",
+        "cosc",
+        "cosc 499",
+        "elective"
+      ]
     }
   ]
 }
