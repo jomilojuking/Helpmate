@@ -57,6 +57,12 @@ KEYWORDS: Dict[str, List[str]] = {
         "research", "mentor", "interview", "networking", "fafsa", "grad school",
         "graduate school", "where can i find", "career center", "student org",
         "work permit", "work authorization",
+        "who can tutor", "tutor me", "need a tutor", "find a tutor", "get a tutor",
+        "tutoring center", "tutoring for", "tutoring in", "peer bears", "writing center",
+        "academic enrichment", "study help", "extra help",
+        "international student", "international students", "student visa", "f-1", "f1 visa",
+        "stem opt", "apply for opt", "applying for opt", "about opt", "opt application",
+        "curricular practical training", "optional practical training", "i-20", "travel signature",
     ],
 }
 

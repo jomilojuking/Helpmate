@@ -40,7 +40,7 @@ class Settings:
     # LLM (optional)
     anthropic_api_key: Optional[str] = None
     model: str = "claude-sonnet-5-5"
-    max_tokens: int = 700
+    max_tokens: int = 3000
     top_k: int = 3
     cors_origins: List[str] = field(default_factory=lambda: ["*"])
 

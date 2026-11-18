@@ -17,6 +17,7 @@ from .knowledge_base import KnowledgeBase
 from .llm import build_llm
 from .orchestrator import Orchestrator
 from .router import QuestionRouter
+from .transcript_routes import register_transcript
 from .schemas import AgentInfo, ChatRequest, ChatResponse, FeedbackRequest, Source
 
 log = logging.getLogger("helpmate")
@@ -25,7 +26,8 @@ log = logging.getLogger("helpmate")
 def create_app(settings: Optional[Settings] = None) -> FastAPI:
     settings = settings or Settings.from_env()
     kb = KnowledgeBase.from_files(settings.cache_path, settings.curated_path)
-    agents = build_agents(kb, build_llm(settings), settings.top_k)
+    llm = build_llm(settings)
+    agents = build_agents(kb, llm, settings.top_k)
 
     app = FastAPI(title="Helpmate API", version="0.2.0")
     app.add_middleware(
@@ -59,6 +61,7 @@ def create_app(settings: Optional[Settings] = None) -> FastAPI:
             refresh_lock.release()
 
     app.state.refresh = refresh_kb
+    register_transcript(app, kb, llm)
     if settings.refresh_hours > 0 and cache_is_stale(settings.cache_path, settings.refresh_hours):
         threading.Thread(target=refresh_kb, daemon=True).start()
 
@@ -75,7 +78,7 @@ def create_app(settings: Optional[Settings] = None) -> FastAPI:
 
     @app.post("/chat", response_model=ChatResponse)
     def chat(body: ChatRequest, orch: Orchestrator = Depends(orchestrator)):
-        return orch.handle(body.message, body.session_id)
+        return orch.handle(body.message, body.session_id, body.profile)
 
     @app.get("/kb/search", response_model=List[Source])
     def kb_search(q: str = Query(min_length=1), category: Optional[str] = None, limit: int = Query(5, ge=1, le=20)):

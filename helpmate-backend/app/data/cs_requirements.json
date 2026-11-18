@@ -1,0 +1,52 @@
+{
+  "program": "Computer Science, B.S.",
+  "catalog": "2026-2028 Undergraduate Catalog",
+  "source_title": "Morgan State Computer Science Curriculum Sequence",
+  "source_url": "https://catalog.morgan.edu/preview_degree_planner.php?catoid=28&poid=6630&print",
+  "total_credits": 120,
+  "starred": ["COSC 111", "MATH 241"],
+  "semesters": [
+    {"label": "Year 1, Semester 1", "courses": [
+      {"code": "COSC 111", "title": "Introduction to Computer Science I", "credits": 4},
+      {"code": "ENGL 101", "title": "Composition I", "credits": 3},
+      {"code": "MATH 241", "title": "Calculus I", "credits": 4},
+      {"code": "UNIV 101", "title": "University First-Year Seminar", "credits": 1}],
+     "other": ["CT General Education requirement (3 credits)"]},
+    {"label": "Year 1, Semester 2", "courses": [
+      {"code": "ENGL 102", "title": "Composition II", "credits": 3},
+      {"code": "COSC 112", "title": "Introduction to Computer Science II", "credits": 4},
+      {"code": "MATH 242", "title": "Calculus II", "credits": 4}],
+     "other": ["HH General Education requirement (3 credits)", "Phys. Ed. activity or FIN 101 (1 credit)"]},
+    {"label": "Year 2, Semester 1", "courses": [
+      {"code": "COSC 220", "title": "Data Structures and Algorithms", "credits": 4},
+      {"code": "COSC 241", "title": "Computer Systems and Digital Logic", "credits": 3}],
+     "other": ["AH General Education requirement (3 credits)", "COSC Group A elective (3 credits)"]},
+    {"label": "Year 2, Semester 2", "courses": [
+      {"code": "COSC 281", "title": "Discrete Structure", "credits": 3},
+      {"code": "MATH 312", "title": "Linear Algebra I", "credits": 3}],
+     "other": ["COSC Group A elective (3 credits)", "COSC Group A elective (3 credits)"]},
+    {"label": "Year 3, Semester 1", "courses": [
+      {"code": "COSC 349", "title": "Computer Networks", "credits": 3},
+      {"code": "COSC 351", "title": "Cybersecurity", "credits": 3},
+      {"code": "COSC 352", "title": "Organization of Programming Languages", "credits": 3}],
+     "other": ["COSC Group B elective (3 credits)", "BP General Education requirement (4 credits)"]},
+    {"label": "Year 3, Semester 2", "courses": [
+      {"code": "COSC 354", "title": "Operating Systems", "credits": 3},
+      {"code": "MATH 331", "title": "Applied Probability and Statistics", "credits": 3}],
+     "other": ["COSC Group B elective", "CI General Education requirement (3 credits)", "BP General Education requirement (3 credits)"]},
+    {"label": "Year 4, Semester 1", "courses": [
+      {"code": "COSC 458", "title": "Software Engineering", "credits": 3},
+      {"code": "COSC 459", "title": "Database Design", "credits": 3},
+      {"code": "COSC 490", "title": "Senior Project", "credits": 3}],
+     "other": ["COSC Group C elective (3 credits)", "SB General Education requirement (3 credits)"]},
+    {"label": "Year 4, Semester 2", "courses": [],
+     "other": ["COSC Group C elective (3 credits)", "COSC Group C elective (3 credits)", "COSC Group C elective (3 credits)", "COSC Group D elective (3 credits)", "SB General Education requirement (3 credits)"]}
+  ],
+  "elective_groups": {
+    "A": {"need": 3, "options": ["COSC 238", "COSC 239", "COSC 243", "COSC 251", "CLCO 261"]},
+    "B": {"need": 2, "options": ["COSC 320", "COSC 323", "COSC 332", "COSC 338", "COSC 383", "COSC 385", "MATH 313", "EEGR 317"]},
+    "C": {"need": 4, "options": ["COSC 470", "COSC 472", "COSC 460", "COSC 480", "COSC 491", "COSC 498", "COSC 499", "CLCO 411", "CLCO 471"]},
+    "D": {"need": 1, "options": ["MGBU 326", "INSS 391", "INSS 494", "EEGR 481", "EEGR 483"],
+          "also": "any 300-400 level COSC course not previously taken"}
+  }
+}

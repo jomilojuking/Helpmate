@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Helpmate Transcript Check</title>
+<style>
+  :root{--navy:#14213d;--orange:#e8833a;--ink:#1c2433;--mute:#5b6678;--bg:#f6f4ef;--card:#fff;--line:#e3e0d8;
+        --ok:#1f7a4d;--warn:#b45309;--bad:#b42318;--okbg:#e6f4ec;--warnbg:#fdf0dc;--badbg:#fde8e6}
+  @media (prefers-color-scheme:dark){:root{--ink:#eef0f4;--mute:#a4adbd;--bg:#0e1524;--card:#18223a;--line:#2a3652;
+        --okbg:#12301f;--warnbg:#3a2a10;--badbg:#3a1714;--ok:#6fd39a;--warn:#f0b35a;--bad:#ff8f84}}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 -apple-system,Segoe UI,Roboto,sans-serif}
+  header{background:var(--navy);color:#f6f4ef;padding:28px 16px}
+  .wrap{max-width:900px;margin:0 auto;padding:0 16px}
+  header .wrap{padding:0}
+  h1{margin:0 0 4px;font-size:28px}
+  header p{margin:0;color:#c5cde0}
+  .lock{display:inline-block;margin-top:12px;background:#ffffff1a;border-radius:999px;padding:4px 12px;font-size:14px}
+  main{padding:24px 0 60px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;margin-bottom:18px}
+  h2{font-size:19px;margin:0 0 12px}
+  .drop{display:block;border:2px dashed var(--line);border-radius:12px;padding:28px;text-align:center;cursor:pointer;color:var(--mute)}
+  .drop.over{border-color:var(--orange);background:var(--warnbg)}
+  textarea{width:100%;min-height:90px;margin-top:12px;border:1px solid var(--line);border-radius:10px;padding:10px;
+           background:var(--bg);color:var(--ink);font:14px/1.4 ui-monospace,Menlo,monospace}
+  button{background:var(--orange);color:#1b1206;border:0;border-radius:10px;padding:11px 20px;font-weight:700;font-size:16px;cursor:pointer}
+  button:disabled{opacity:.5;cursor:wait}
+  .row{display:flex;gap:12px;flex-wrap:wrap}
+  .tile{flex:1;min-width:150px;background:var(--bg);border-radius:12px;padding:14px}
+  .tile b{display:block;font-size:26px}
+  .tile span{color:var(--mute);font-size:14px}
+  .bar{height:10px;background:var(--line);border-radius:99px;overflow:hidden;margin-top:8px}
+  .bar i{display:block;height:100%;background:var(--orange)}
+  .summary{white-space:pre-wrap}
+  .pill{display:inline-block;border-radius:999px;padding:3px 11px;font-size:14px;margin:3px 6px 3px 0;font-weight:600}
+  .ok{background:var(--okbg);color:var(--ok)} .warn{background:var(--warnbg);color:var(--warn)} .bad{background:var(--badbg);color:var(--bad)}
+  .item{border-top:1px solid var(--line);padding:10px 0}
+  .item:first-of-type{border-top:0}
+  .item small{color:var(--mute);display:block}
+  table{width:100%;border-collapse:collapse;font-size:14px}
+  th,td{text-align:left;padding:6px 8px;border-bottom:1px solid var(--line)}
+  details summary{cursor:pointer;font-weight:600}
+  .err{background:var(--badbg);color:var(--bad);padding:12px;border-radius:10px;margin-top:12px}
+  .note{color:var(--mute);font-size:14px}
+  input[type=text]{flex:1;min-width:200px;border:1px solid var(--line);border-radius:10px;padding:11px;background:var(--bg);color:var(--ink);font-size:16px}
+  .ans{white-space:pre-wrap;margin-top:12px}
+  a{color:var(--orange)}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <h1>Transcript Check</h1>
+  <p>See what you still need for the Computer Science degree, what to retake, and what you can take next.</p>
+  <span class="lock">Read in memory only. Your file is never saved.</span>
+</div></header>
+<main class="wrap">
+  <section class="card" id="upload">
+    <h2>1. Add your unofficial transcript</h2>
+    <label class="drop" id="drop">
+      <input type="file" id="file" accept=".pdf,.txt" hidden>
+      <div><b>Drop your transcript PDF here</b> or click to choose a file</div>
+      <div class="note" id="fname">PDF or text file, up to 6 MB</div>
+    </label>
+    <details style="margin-top:12px"><summary>Or paste the text instead</summary>
+      <textarea id="paste" placeholder="Paste the text of your unofficial transcript here"></textarea>
+    </details>
+    <p class="note">Download the unofficial transcript from Banner. If the layout is unusual, the text may be sent to the AI service so it can be read.</p>
+    <button id="go">Check my transcript</button>
+    <div id="error"></div>
+  </section>
+  <div id="results" hidden></div>
+  <p class="note">A planning aid, not an official audit. It uses the 2026-2028 catalog sequence, so if you started under an older catalog, your requirements may differ. Your academic advisor and Degree Works make the final decision.</p>
+</main>
+<script>
+const API = location.protocol.startsWith("http") ? "" : "http://localhost:8000";
+const $ = id => document.getElementById(id);
+let chosen = null, token = null;
+const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+
+$("file").onchange = e => pick(e.target.files[0]);
+const drop = $("drop");
+["dragenter","dragover"].forEach(ev => drop.addEventListener(ev, e => {e.preventDefault(); drop.classList.add("over");}));
+["dragleave","drop"].forEach(ev => drop.addEventListener(ev, e => {e.preventDefault(); drop.classList.remove("over");}));
+drop.addEventListener("drop", e => pick(e.dataTransfer.files[0]));
+function pick(f){ if(!f) return; chosen = f; $("fname").textContent = f.name; }
+
+$("go").onclick = async () => {
+  $("error").innerHTML = "";
+  const text = $("paste").value.trim();
+  if(!chosen && !text){ return fail("Choose your transcript file or paste its text first."); }
+  $("go").disabled = true; $("go").textContent = "Reading your transcript...";
+  try{
+    const body = chosen ? chosen : new Blob([text], {type:"text/plain"});
+    const r = await fetch(API + "/transcript", {method:"POST", body});
+    const data = await r.json().catch(() => ({}));
+    if(!r.ok) throw new Error(data.detail || "Something went wrong reading that file.");
+    token = data.token; show(data);
+  }catch(e){ fail(e.message); }
+  finally{ $("go").disabled = false; $("go").textContent = "Check my transcript"; }
+};
+function fail(m){ $("error").innerHTML = '<div class="err">' + esc(m) + '</div>'; }
+
+function pills(rows, cls){ return rows.map(r => `<span class="pill ${cls}">${esc(r.code)}</span>`).join("") || '<span class="note">None</span>'; }
+
+function show(d){
+  const a = d.analysis, c = a.credits, pct = Math.min(100, Math.round(100 * c.earned / c.needed));
+  let h = `<section class="card"><h2>Your summary</h2><div class="summary">${esc(d.summary)}</div></section>`;
+  h += `<section class="card"><div class="row">
+     <div class="tile"><b>${c.earned.toFixed(0)} / ${c.needed}</b><span>credits earned</span><div class="bar"><i style="width:${pct}%"></i></div></div>
+     <div class="tile"><b>~${c.semesters_left_estimate}</b><span>semesters left at 15 credits</span></div>
+     <div class="tile"><b>${a.courses_read}</b><span>course records read</span></div></div></section>`;
+  if(a.retake.length || a.below_c.length){
+    h += `<section class="card"><h2>Needs attention</h2>`;
+    a.retake.forEach(r => h += `<div class="item"><span class="pill bad">${esc(r.code)}</span><b>${esc(r.title)}</b>
+        <small>${r.grade ? "Grade " + esc(r.grade) + ": plan to retake it." : "Not completed yet."}
+        ${r.offered ? " Offered: " + esc(r.offered) + "." : ""}
+        ${r.blocks && r.blocks.length ? " It holds up: " + esc(r.blocks.join(", ")) + "." : ""}</small></div>`);
+    a.below_c.forEach(r => h += `<div class="item"><span class="pill warn">${esc(r.code)}</span><b>${esc(r.title)}</b>
+        <small>Grade ${esc(r.grade)} is below a C. Major courses and many prerequisites need a C or higher, so ask your advisor about repeating it.
+        ${r.blocks && r.blocks.length ? " It holds up: " + esc(r.blocks.join(", ")) + "." : ""}</small></div>`);
+    h += `</section>`;
+  }
+  h += `<section class="card"><h2>Ready to take next</h2>${pills(a.ready_next, "ok")}
+        <p class="note">Based on the prerequisites on the official course pages. Offerings change by semester, so check the Schedule of Classes.</p></section>`;
+  h += `<section class="card"><h2>Degree plan, semester by semester</h2>`;
+  a.semesters.forEach(s => {
+    h += `<div class="item"><b>${esc(s.label)}</b><div>`;
+    s.courses.forEach(r => {
+      const cls = r.status === "complete" ? "ok" : r.status === "in_progress" ? "warn" : (r.status === "not_taken" ? "" : "bad");
+      const tag = r.status === "complete" ? " " + esc(r.grade) : r.status === "in_progress" ? " in progress" : "";
+      h += `<span class="pill ${cls}" style="${cls ? "" : "background:var(--bg)"}">${esc(r.code)}${tag}</span>`;
+    });
+    h += `</div><small>${esc(s.other.join(" · "))}</small>`;
+    s.courses.filter(r => r.status !== "complete" && r.status !== "in_progress").forEach(r => {
+      if(r.needs_permission) h += `<small>${esc(r.code)}: ${esc(r.prereq_text)}</small>`;
+      else if(r.missing && r.missing.length) h += `<small>${esc(r.code)}: your transcript does not yet show ${esc(r.missing.join(", "))}${r.permission ? " (the course page also allows departmental permission)" : ""}.</small>`;
+      if(r.term_note) h += `<small>${esc(r.code)}: the prerequisite depends on the term you started, so ask your advisor which applies to you.</small>`;
+    });
+    h += `</div>`;
+  });
+  h += `</section>`;
+  h += `<section class="card"><h2>Electives</h2>`;
+  Object.entries(a.electives).forEach(([g,e]) => {
+    h += `<div class="item"><b>Group ${g}</b>: ${e.done.length} of ${e.need} done
+      <small>${e.done.length ? "Done: " + esc(e.done.join(", ")) + ". " : ""}${e.done.length < e.need ? "Options: " + esc(e.options.join(", ")) + (e.also ? ", or " + esc(e.also) : "") : ""}</small></div>`;
+  });
+  h += `<p class="note">General Education requirements can't be verified from course codes alone. Check them in Degree Works.${a.other_courses.length ? " Other courses we saw: " + esc(a.other_courses.join(", ")) + "." : ""}</p></section>`;
+  h += `<section class="card"><details><summary>Check that we read your transcript correctly</summary>
+     <table><tr><th>Course</th><th>Title</th><th>Term</th><th>Credits</th><th>Grade</th></tr>
+     ${a.attempts.map(t => `<tr><td>${esc(t.code)}</td><td>${esc(t.title)}</td><td>${esc(t.term)}</td><td>${esc(t.credits)}</td><td>${esc(t.grade)}</td></tr>`).join("")}
+     </table><p class="note">If a course or grade is wrong or missing, tell your advisor and double check the file you uploaded.</p></details></section>`;
+  h += `<section class="card"><h2>Ask a follow-up</h2><div class="row">
+     <input type="text" id="q" placeholder="For example: if I retake COSC 220, when can I take COSC 354?">
+     <button id="ask">Ask</button></div><div class="ans" id="ans"></div></section>`;
+  $("results").innerHTML = h; $("results").hidden = false;
+  $("ask").onclick = askIt; $("q").onkeydown = e => { if(e.key === "Enter") askIt(); };
+  $("results").scrollIntoView({behavior:"smooth"});
+}
+
+async function askIt(){
+  const q = $("q").value.trim(); if(!q) return;
+  $("ask").disabled = true; $("ans").textContent = "Thinking...";
+  try{
+    const r = await fetch(API + "/transcript/ask", {method:"POST", headers:{"Content-Type":"application/json"},
+                          body: JSON.stringify({token, question:q})});
+    const d = await r.json();
+    if(!r.ok) throw new Error(d.detail || "Could not answer that.");
+    $("ans").innerHTML = esc(d.answer) + (d.sources.length ? "<p class='note'>Sources: " +
+      d.sources.map(s => `<a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.title)}</a>`).join(" · ") + "</p>" : "");
+  }catch(e){ $("ans").textContent = e.message; }
+  finally{ $("ask").disabled = false; }
+}
+</script>
+</body>
+</html>

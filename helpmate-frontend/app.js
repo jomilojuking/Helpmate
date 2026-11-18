@@ -185,7 +185,8 @@ async function sendMessage(message) {
             },
             body: JSON.stringify({
                 message: cleanMessage,
-                session_id: sessionId
+                session_id: sessionId,
+                profile: window.helpmateProfileContext ? window.helpmateProfileContext() : undefined
             })
         });
 

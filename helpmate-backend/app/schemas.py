@@ -8,6 +8,7 @@ from pydantic import BaseModel, Field, field_validator
 class ChatRequest(BaseModel):
     message: str = Field(max_length=2000)
     session_id: Optional[str] = None
+    profile: Optional[str] = Field(default=None, max_length=4000)
 
     @field_validator("message")
     @classmethod

@@ -34,7 +34,7 @@ class Orchestrator:
         with self._lock:
             return self._sessions.setdefault(session_id, Session())
 
-    def handle(self, message: str, session_id: Optional[str] = None) -> ChatResponse:
+    def handle(self, message: str, session_id: Optional[str] = None, profile: Optional[str] = None) -> ChatResponse:
         session_id = session_id or uuid.uuid4().hex
         session = self._get_session(session_id)
 
@@ -44,7 +44,7 @@ class Orchestrator:
         if decision.total == 0 and session.last_agent:
             agent_name = session.last_agent
 
-        reply = self.agents[agent_name].respond(message, list(session.history))
+        reply = self.agents[agent_name].respond(message, list(session.history), profile)
 
         session.history.append(("Student", message))
         session.history.append(("Helpmate", reply.answer))
