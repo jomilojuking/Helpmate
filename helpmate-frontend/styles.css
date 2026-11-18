@@ -1199,3 +1199,62 @@ textarea::placeholder {
     border-color: #f5a86b;
     background: #fffaf6;
 }
+
+/* Answer feedback */
+.feedback {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 8px;
+    color: var(--muted);
+    font-size: 11px;
+}
+
+.feedback button {
+    padding: 3px 11px;
+    border: 1px solid #d3dbe6;
+    border-radius: 20px;
+    color: var(--navy);
+    background: white;
+    font-size: 11px;
+    font-weight: 600;
+}
+
+.feedback button:hover {
+    color: white;
+    background: #f26a1b;
+    border-color: #f26a1b;
+}
+
+/* Phones: keep every tool reachable as a scrolling strip */
+@media (max-width: 760px) {
+    .sidebar {
+        display: flex;
+        flex-direction: row;
+        align-items: center;
+        gap: 8px;
+        overflow-x: auto;
+    }
+
+    .brand {
+        flex: 0 0 auto;
+        margin-right: 8px;
+    }
+
+    .nav-item {
+        display: flex;
+        flex: 0 0 auto;
+        margin: 0;
+        padding: 8px 12px;
+        white-space: nowrap;
+    }
+
+    .topbar {
+        flex-wrap: wrap;
+        gap: 10px;
+    }
+
+    #userName {
+        display: none;
+    }
+}
