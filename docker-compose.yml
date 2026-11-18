@@ -1,0 +1,27 @@
+# Run the whole app with one command:   docker compose up --build
+#   Chat page:  http://localhost:5500
+#   API docs:   http://localhost:8000/docs
+#
+# Put your key in helpmate-backend/.env (see .env.example). It is never copied into the image.
+services:
+  backend:
+    build: ./helpmate-backend
+    ports:
+      - "8000:8000"
+    env_file:
+      - path: ./helpmate-backend/.env
+        required: false
+    volumes:
+      - helpmate-storage:/srv/storage
+    restart: unless-stopped
+
+  frontend:
+    build: ./helpmate-frontend
+    ports:
+      - "5500:80"
+    depends_on:
+      - backend
+    restart: unless-stopped
+
+volumes:
+  helpmate-storage:

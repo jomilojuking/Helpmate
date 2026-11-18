@@ -1,0 +1,12 @@
+.env
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+tests/
+eval/
+add_sources.py
+check_credits.py
+fix_*.py
+*.bak
+app/data/feedback.jsonl

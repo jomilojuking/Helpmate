@@ -1,5 +1,6 @@
 
-const API_BASE = "http://localhost:8000";
+// Point the page at a deployed backend by setting window.HELPMATE_API before this file loads.
+const API_BASE = window.HELPMATE_API || "http://localhost:8000";
 const SESSION_KEY = "helpmate_session_id";
 
 const chatForm = document.getElementById("chatForm");
@@ -119,6 +120,10 @@ function addMessage(role, text, data = {}) {
         wrap.appendChild(disclaimer);
     }
 
+    if (role !== "user" && data.answer_id !== "none" && data.agent) {
+        wrap.appendChild(buildFeedback());
+    }
+
     row.append(avatar, wrap);
     messages.appendChild(row);
 
@@ -126,6 +131,47 @@ function addMessage(role, text, data = {}) {
         behavior: "smooth",
         block: "nearest"
     });
+}
+
+// Thumbs up / down under each answer. Stored by the backend for the evaluation.
+function buildFeedback() {
+    const box = document.createElement("div");
+    box.className = "feedback";
+
+    const prompt = document.createElement("span");
+    prompt.textContent = "Was this helpful?";
+
+    const send = async helpful => {
+        box.replaceChildren();
+        box.textContent = "Thanks for the feedback.";
+
+        try {
+            await fetch(`${API_BASE}/feedback`, {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({
+                    session_id: sessionId,
+                    rating: helpful ? 5 : 1,
+                    helpful
+                })
+            });
+        } catch {
+            /* feedback is best effort */
+        }
+    };
+
+    const yes = document.createElement("button");
+    yes.type = "button";
+    yes.textContent = "Yes";
+    yes.onclick = () => send(true);
+
+    const no = document.createElement("button");
+    no.type = "button";
+    no.textContent = "No";
+    no.onclick = () => send(false);
+
+    box.append(prompt, yes, no);
+    return box;
 }
 
 function showTyping() {
