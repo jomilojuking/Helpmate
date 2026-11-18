@@ -3,80 +3,165 @@
     {
       "url": "https://www.morgan.edu/center-for-academic-success-and-achievement/academic-advising/for-students",
       "category": "advising",
-      "tags": ["advising", "advisor"]
+      "tags": [
+        "advising",
+        "advisor"
+      ]
     },
     {
       "url": "https://www.morgan.edu/school-of-computer-mathematical-and-natural-sciences/students/scmns-advising/advising-form",
       "category": "advising",
-      "tags": ["advising", "advisor", "scmns"]
+      "tags": [
+        "advising",
+        "advisor",
+        "scmns"
+      ]
     },
     {
       "url": "https://www.morgan.edu/office-of-the-registrar/records-and-registration-services/registration",
       "category": "advising",
-      "tags": ["registration", "register", "add", "drop", "withdraw"]
+      "tags": [
+        "registration",
+        "register",
+        "add",
+        "drop",
+        "withdraw"
+      ]
     },
     {
       "url": "https://www.morgan.edu/office-of-the-registrar/priority-registration-time-ticket-groupings",
       "category": "advising",
-      "tags": ["registration", "priority registration", "dates"]
+      "tags": [
+        "registration",
+        "priority registration",
+        "dates"
+      ]
     },
     {
       "url": "https://www.morgan.edu/computer-science/degrees-and-programs/bs_computerscience",
       "category": "advising",
-      "tags": ["computer science", "degree", "major", "tracks"]
+      "tags": [
+        "computer science",
+        "degree",
+        "major",
+        "tracks"
+      ]
     },
     {
       "url": "https://catalog.morgan.edu/preview_degree_planner.php?catoid=28&poid=6521&returnto=2057&print",
       "category": "advising",
-      "tags": ["computer science", "degree", "requirements", "courses", "electives", "catalog", "cosc"],
+      "tags": [
+        "computer science",
+        "degree",
+        "requirements",
+        "courses",
+        "electives",
+        "catalog",
+        "cosc"
+      ],
       "fallback_file": "fallback/cs_bs_program.pdf"
     },
     {
       "url": "https://catalog.morgan.edu/preview_degree_planner.php?catoid=28&poid=6630&print",
       "category": "advising",
-      "tags": ["computer science", "sequence", "plan", "semester", "catalog", "cosc"],
+      "tags": [
+        "computer science",
+        "sequence",
+        "plan",
+        "semester",
+        "catalog",
+        "cosc"
+      ],
       "fallback_file": "fallback/cs_curriculum_sequence.pdf"
     },
     {
       "url": "https://www.morgan.edu/computer-science",
       "category": "support",
-      "tags": ["computer science", "department", "contact", "chair"]
+      "tags": [
+        "computer science",
+        "department",
+        "contact",
+        "chair"
+      ]
     },
     {
       "url": "https://www.morgan.edu/computer-science/current-students/sacs",
       "category": "support",
-      "tags": ["club", "organization", "sacs", "acm"]
+      "tags": [
+        "club",
+        "organization",
+        "sacs",
+        "acm"
+      ]
     },
     {
       "url": "https://www.morgan.edu/international-student-and-faculty-services/employment",
       "category": "support",
-      "tags": ["international", "oiss", "cpt", "opt", "f-1", "work"]
+      "tags": [
+        "international",
+        "oiss",
+        "cpt",
+        "opt",
+        "f-1",
+        "work"
+      ]
     },
     {
       "url": "https://www.morgan.edu/finaid/scholarships",
       "category": "support",
-      "tags": ["scholarship", "financial aid", "fafsa"]
+      "tags": [
+        "scholarship",
+        "financial aid",
+        "fafsa"
+      ]
     },
     {
       "url": "https://www.morgan.edu/center-for-career-development/about-us/appointments-offered",
       "category": "support",
-      "tags": ["career", "internship", "resume", "interview", "handshake", "grad school"]
-    },
-    {
-      "url": "https://www.morgan.edu/office-of-student-success-and-retention/tutoring-services",
-      "category": "support",
-      "tags": ["tutoring", "tutor", "casa"]
+      "tags": [
+        "career",
+        "internship",
+        "resume",
+        "interview",
+        "handshake",
+        "grad school"
+      ]
     },
     {
       "url": "https://www.morgan.edu/Documents/ADMINISTRATION/CENTERS/CASA/AcademicAdvisingManual-Revised08262020.pdf",
       "title": "Morgan State Academic Advising Manual",
       "category": "advising",
-      "tags": ["retake", "repeat", "repeating", "failed", "fail", "gpa", "prerequisite", "prerequisites", "register", "graduation", "graduate on time", "satisfactory academic progress", "probation", "credit load", "advising manual"]
+      "tags": [
+        "retake",
+        "repeat",
+        "repeating",
+        "failed",
+        "fail",
+        "gpa",
+        "prerequisite",
+        "prerequisites",
+        "register",
+        "graduation",
+        "graduate on time",
+        "satisfactory academic progress",
+        "probation",
+        "credit load",
+        "advising manual"
+      ]
     },
     {
       "url": "https://morgan.edu/office-of-the-registrar/records-and-registration-services/graduation/requirements",
       "category": "advising",
-      "tags": ["graduation", "graduate", "apply for graduation", "120 credits", "clearance", "commencement", "missing credits", "on time"]
+      "tags": [
+        "graduation",
+        "graduate",
+        "apply for graduation",
+        "120 credits",
+        "clearance",
+        "commencement",
+        "missing credits",
+        "on time"
+      ]
     },
     {
       "url": "https://lbssbnprod.morgan.edu/nprod/bwckctlg.p_disp_course_detail?cat_term_in=202630&subj_code_in=COSC&crse_numb_in=111",
@@ -722,6 +807,431 @@
         "cosc",
         "cosc 499",
         "elective"
+      ]
+    },
+    {
+      "url": "https://www.morgan.edu/office-of-student-success-and-retention/tutoring-services",
+      "category": "support",
+      "tags": [
+        "computer science",
+        "department",
+        "contact",
+        "chair"
+      ],
+      "title": "Morgan State Tutoring Services (CASA, Peer BEARS, Writing Center, NetTutor)"
+    },
+    {
+      "url": "https://www.morgan.edu/casa",
+      "category": "support",
+      "tags": [
+        "computer science",
+        "department",
+        "contact",
+        "chair"
+      ],
+      "title": "Morgan State CASA - Center for Academic Success and Achievement"
+    },
+    {
+      "url": "https://morgan.edu/tutoring",
+      "category": "support",
+      "tags": [
+        "computer science",
+        "department",
+        "contact",
+        "chair"
+      ],
+      "title": "Morgan State CASA Tutoring Center"
+    },
+    {
+      "url": "https://www.morgan.edu/peerbears/need-a-tutor",
+      "category": "support",
+      "tags": [
+        "computer science",
+        "department",
+        "contact",
+        "chair"
+      ],
+      "title": "Morgan State Peer BEARS - Need a Tutor"
+    },
+    {
+      "url": "https://www.morgan.edu/university-writing-center/online-tutoring",
+      "category": "support",
+      "tags": [
+        "computer science",
+        "department",
+        "contact",
+        "chair"
+      ],
+      "title": "Morgan State University Writing Center - Online Tutoring"
+    },
+    {
+      "url": "https://www.morgan.edu/retention/academic-support",
+      "category": "support",
+      "tags": [
+        "computer science",
+        "department",
+        "contact",
+        "chair"
+      ],
+      "title": "Morgan State Office of Student Success and Retention - Academic Support"
+    },
+    {
+      "url": "https://www.morgan.edu/international-students-and-scholars-(oiss)/employment",
+      "category": "support",
+      "tags": [
+        "computer science",
+        "department",
+        "contact",
+        "chair"
+      ],
+      "title": "Morgan State OISS - F-1 Employment (on-campus, CPT, OPT)"
+    },
+    {
+      "url": "https://www.morgan.edu/international-student-and-faculty-services/forms",
+      "category": "support",
+      "tags": [
+        "computer science",
+        "department",
+        "contact",
+        "chair"
+      ],
+      "title": "Morgan State OISS - Forms"
+    },
+    {
+      "url": "https://www.morgan.edu/Documents/ADMINISTRATION/OFFICES/ISFS/OPTChecklist.pdf",
+      "category": "support",
+      "tags": [
+        "computer science",
+        "department",
+        "contact",
+        "chair"
+      ],
+      "title": "Morgan State OISS - OPT Checklist"
+    },
+    {
+      "url": "https://www.uscis.gov/working-in-the-united-states/students-and-exchange-visitors/students-and-employment",
+      "category": "support",
+      "tags": [
+        "computer science",
+        "department",
+        "contact",
+        "chair"
+      ],
+      "title": "USCIS - Students and Employment (official US government)"
+    },
+    {
+      "url": "https://www.uscis.gov/working-in-the-united-states/students-and-exchange-visitors/optional-practical-training-opt-for-f-1-students",
+      "category": "support",
+      "tags": [
+        "computer science",
+        "department",
+        "contact",
+        "chair"
+      ],
+      "title": "USCIS - Optional Practical Training (OPT) for F-1 Students (official US government)"
+    },
+    {
+      "url": "https://www.uscis.gov/working-in-the-united-states/students-and-exchange-visitors/optional-practical-training-extension-for-stem-students-stem-opt",
+      "category": "support",
+      "tags": [
+        "computer science",
+        "department",
+        "contact",
+        "chair"
+      ],
+      "title": "USCIS - STEM OPT Extension (official US government)"
+    },
+    {
+      "url": "https://studyinthestates.dhs.gov/students-determining-stem-opt-extension-eligibility",
+      "category": "support",
+      "tags": [
+        "computer science",
+        "department",
+        "contact",
+        "chair"
+      ],
+      "title": "Study in the States (DHS) - Determining STEM OPT Extension Eligibility"
+    },
+    {
+      "url": "https://studyinthestates.dhs.gov/trends-and-improvements/policy/curricular-practical-training-guidance",
+      "category": "support",
+      "tags": [
+        "computer science",
+        "department",
+        "contact",
+        "chair"
+      ],
+      "title": "Study in the States (DHS) - Curricular Practical Training Guidance"
+    },
+    {
+      "url": "https://travel.state.gov/content/travel/en/us-visas/study/student-visa.html",
+      "category": "support",
+      "tags": [
+        "computer science",
+        "department",
+        "contact",
+        "chair"
+      ],
+      "title": "US Department of State - Student Visa (official US government)"
+    },
+    {
+      "url": "https://lbssbnprod.morgan.edu/nprod/bwckctlg.p_disp_course_detail?cat_term_in=202630&subj_code_in=CLCO&crse_numb_in=261",
+      "title": "CLCO 261 (course details)",
+      "category": "advising",
+      "tags": [
+        "prerequisite",
+        "prerequisites",
+        "course",
+        "cosc",
+        "cosc 111",
+        "sequence"
+      ]
+    },
+    {
+      "url": "https://lbssbnprod.morgan.edu/nprod/bwckctlg.p_disp_course_detail?cat_term_in=202630&subj_code_in=CLCO&crse_numb_in=401",
+      "title": "CLCO 401 (course details)",
+      "category": "advising",
+      "tags": [
+        "prerequisite",
+        "prerequisites",
+        "course",
+        "cosc",
+        "cosc 111",
+        "sequence"
+      ]
+    },
+    {
+      "url": "https://lbssbnprod.morgan.edu/nprod/bwckctlg.p_disp_course_detail?cat_term_in=202630&subj_code_in=CLCO&crse_numb_in=411",
+      "title": "CLCO 411 (course details)",
+      "category": "advising",
+      "tags": [
+        "prerequisite",
+        "prerequisites",
+        "course",
+        "cosc",
+        "cosc 111",
+        "sequence"
+      ]
+    },
+    {
+      "url": "https://lbssbnprod.morgan.edu/nprod/bwckctlg.p_disp_course_detail?cat_term_in=202630&subj_code_in=CLCO&crse_numb_in=471",
+      "title": "CLCO 471 (course details)",
+      "category": "advising",
+      "tags": [
+        "prerequisite",
+        "prerequisites",
+        "course",
+        "cosc",
+        "cosc 111",
+        "sequence"
+      ]
+    },
+    {
+      "url": "https://lbssbnprod.morgan.edu/nprod/bwckctlg.p_disp_course_detail?cat_term_in=202630&subj_code_in=DSVG&crse_numb_in=101",
+      "title": "DSVG 101 (course details)",
+      "category": "advising",
+      "tags": [
+        "prerequisite",
+        "prerequisites",
+        "course",
+        "cosc",
+        "cosc 111",
+        "sequence"
+      ]
+    },
+    {
+      "url": "https://lbssbnprod.morgan.edu/nprod/bwckctlg.p_disp_course_detail?cat_term_in=202630&subj_code_in=EEGR&crse_numb_in=317",
+      "title": "EEGR 317 (course details)",
+      "category": "advising",
+      "tags": [
+        "prerequisite",
+        "prerequisites",
+        "course",
+        "cosc",
+        "cosc 111",
+        "sequence"
+      ]
+    },
+    {
+      "url": "https://lbssbnprod.morgan.edu/nprod/bwckctlg.p_disp_course_detail?cat_term_in=202630&subj_code_in=EEGR&crse_numb_in=463",
+      "title": "EEGR 463 (course details)",
+      "category": "advising",
+      "tags": [
+        "prerequisite",
+        "prerequisites",
+        "course",
+        "cosc",
+        "cosc 111",
+        "sequence"
+      ]
+    },
+    {
+      "url": "https://lbssbnprod.morgan.edu/nprod/bwckctlg.p_disp_course_detail?cat_term_in=202630&subj_code_in=EEGR&crse_numb_in=481",
+      "title": "EEGR 481 (course details)",
+      "category": "advising",
+      "tags": [
+        "prerequisite",
+        "prerequisites",
+        "course",
+        "cosc",
+        "cosc 111",
+        "sequence"
+      ]
+    },
+    {
+      "url": "https://lbssbnprod.morgan.edu/nprod/bwckctlg.p_disp_course_detail?cat_term_in=202630&subj_code_in=EEGR&crse_numb_in=483",
+      "title": "EEGR 483 (course details)",
+      "category": "advising",
+      "tags": [
+        "prerequisite",
+        "prerequisites",
+        "course",
+        "cosc",
+        "cosc 111",
+        "sequence"
+      ]
+    },
+    {
+      "url": "https://lbssbnprod.morgan.edu/nprod/bwckctlg.p_disp_course_detail?cat_term_in=202630&subj_code_in=ENGL&crse_numb_in=101",
+      "title": "ENGL 101 (course details)",
+      "category": "advising",
+      "tags": [
+        "prerequisite",
+        "prerequisites",
+        "course",
+        "cosc",
+        "cosc 111",
+        "sequence"
+      ]
+    },
+    {
+      "url": "https://lbssbnprod.morgan.edu/nprod/bwckctlg.p_disp_course_detail?cat_term_in=202630&subj_code_in=ENGL&crse_numb_in=102",
+      "title": "ENGL 102 (course details)",
+      "category": "advising",
+      "tags": [
+        "prerequisite",
+        "prerequisites",
+        "course",
+        "cosc",
+        "cosc 111",
+        "sequence"
+      ]
+    },
+    {
+      "url": "https://lbssbnprod.morgan.edu/nprod/bwckctlg.p_disp_course_detail?cat_term_in=202630&subj_code_in=ENGL&crse_numb_in=111",
+      "title": "ENGL 111 (course details)",
+      "category": "advising",
+      "tags": [
+        "prerequisite",
+        "prerequisites",
+        "course",
+        "cosc",
+        "cosc 111",
+        "sequence"
+      ]
+    },
+    {
+      "url": "https://lbssbnprod.morgan.edu/nprod/bwckctlg.p_disp_course_detail?cat_term_in=202630&subj_code_in=ENGL&crse_numb_in=112",
+      "title": "ENGL 112 (course details)",
+      "category": "advising",
+      "tags": [
+        "prerequisite",
+        "prerequisites",
+        "course",
+        "cosc",
+        "cosc 111",
+        "sequence"
+      ]
+    },
+    {
+      "url": "https://lbssbnprod.morgan.edu/nprod/bwckctlg.p_disp_course_detail?cat_term_in=202630&subj_code_in=FACS&crse_numb_in=102",
+      "title": "FACS 102 (course details)",
+      "category": "advising",
+      "tags": [
+        "prerequisite",
+        "prerequisites",
+        "course",
+        "cosc",
+        "cosc 111",
+        "sequence"
+      ]
+    },
+    {
+      "url": "https://lbssbnprod.morgan.edu/nprod/bwckctlg.p_disp_course_detail?cat_term_in=202630&subj_code_in=INSS&crse_numb_in=391",
+      "title": "INSS 391 (course details)",
+      "category": "advising",
+      "tags": [
+        "prerequisite",
+        "prerequisites",
+        "course",
+        "cosc",
+        "cosc 111",
+        "sequence"
+      ]
+    },
+    {
+      "url": "https://lbssbnprod.morgan.edu/nprod/bwckctlg.p_disp_course_detail?cat_term_in=202630&subj_code_in=INSS&crse_numb_in=494",
+      "title": "INSS 494 (course details)",
+      "category": "advising",
+      "tags": [
+        "prerequisite",
+        "prerequisites",
+        "course",
+        "cosc",
+        "cosc 111",
+        "sequence"
+      ]
+    },
+    {
+      "url": "https://lbssbnprod.morgan.edu/nprod/bwckctlg.p_disp_course_detail?cat_term_in=202630&subj_code_in=MATH&crse_numb_in=313",
+      "title": "MATH 313 (course details)",
+      "category": "advising",
+      "tags": [
+        "prerequisite",
+        "prerequisites",
+        "course",
+        "cosc",
+        "cosc 111",
+        "sequence"
+      ]
+    },
+    {
+      "url": "https://lbssbnprod.morgan.edu/nprod/bwckctlg.p_disp_course_detail?cat_term_in=202630&subj_code_in=MGBU&crse_numb_in=326",
+      "title": "MGBU 326 (course details)",
+      "category": "advising",
+      "tags": [
+        "prerequisite",
+        "prerequisites",
+        "course",
+        "cosc",
+        "cosc 111",
+        "sequence"
+      ]
+    },
+    {
+      "url": "https://lbssbnprod.morgan.edu/nprod/bwckctlg.p_disp_course_detail?cat_term_in=202630&subj_code_in=MIND&crse_numb_in=101",
+      "title": "MIND 101 (course details)",
+      "category": "advising",
+      "tags": [
+        "prerequisite",
+        "prerequisites",
+        "course",
+        "cosc",
+        "cosc 111",
+        "sequence"
+      ]
+    },
+    {
+      "url": "https://lbssbnprod.morgan.edu/nprod/bwckctlg.p_disp_course_detail?cat_term_in=202630&subj_code_in=UNIV&crse_numb_in=101",
+      "title": "UNIV 101 (course details)",
+      "category": "advising",
+      "tags": [
+        "prerequisite",
+        "prerequisites",
+        "course",
+        "cosc",
+        "cosc 111",
+        "sequence"
       ]
     }
   ]

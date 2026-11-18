@@ -5,7 +5,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Helpmate | Morgan State</title>
-    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="styles.css?v=6">
 </head>
 <body>
     <div class="app">
@@ -38,6 +38,26 @@
                 <span>⌘</span> Learn computer science
             </button>
 
+            <button class="nav-item" id="transcriptNav" type="button">
+                <span>▤</span> Check my transcript
+            </button>
+
+            <button class="nav-item" id="plannerNav" type="button">
+                <span>▦</span> Semester planner
+            </button>
+
+            <button class="nav-item" id="timelineNav" type="button">
+                <span>◎</span> Graduation timeline
+            </button>
+
+            <button class="nav-item" id="profileNav" type="button">
+                <span>◉</span> My profile
+            </button>
+
+            <a class="nav-item" href="https://platform.claude.com/settings/billing" target="_blank" rel="noopener noreferrer">
+                <span>$</span> API credits
+            </a>
+
             <div class="sidebar-bottom">
                 <strong>Here to help</strong>
                 <p>Find resources, get academic guidance, and learn computer science concepts.</p>
@@ -52,9 +72,16 @@
                     <h3>Student Support</h3>
                 </div>
 
+                <div class="topbar-right">
+                    <div class="user-chip" id="userChip" hidden>
+                        <span class="user-avatar" id="userAvatar">?</span>
+                        <span id="userName"></span>
+                        <button type="button" id="logoutBtn">Log out</button>
+                    </div>
                 <div class="connection" id="connection">
                     <span class="status-dot"></span>
                     <span id="connectionText">Checking connection...</span>
+                </div>
                 </div>
             </header>
 
@@ -109,10 +136,92 @@
                     </div>
                 </div>
 
+                <section class="tp" id="plannerPanel" hidden>
+                    <p class="eyebrow">PLAN AHEAD</p>
+                    <h1 class="tp-title">Semester <span>planner</span></h1>
+                    <p class="welcome-text">
+                        Pick the courses you want next term. Helpmate checks prerequisites, when each course is offered, and whether the workload makes sense.
+                    </p>
+                    <div id="plannerBody"></div>
+                </section>
+
+                <section class="tp" id="timelinePanel" hidden>
+                    <p class="eyebrow">YOUR PATH</p>
+                    <h1 class="tp-title">Graduation <span>timeline</span></h1>
+                    <p class="welcome-text">
+                        See how many semesters you have left and how a retake could change your finish date.
+                    </p>
+                    <div id="timelineBody"></div>
+                </section>
+
+                <section class="tp" id="profilePanel" hidden>
+                    <p class="eyebrow">YOUR ACCOUNT</p>
+                    <h1 class="tp-title">My <span>profile</span></h1>
+                    <p class="welcome-text">
+                        Tell Helpmate a little about you so your transcript results and plans stay with your account.
+                    </p>
+
+                    <form class="tp-card" id="profileForm">
+                        <div class="form-grid">
+                            <label>Full name<input id="pfName" type="text" required></label>
+                            <label>Email<input id="pfEmail" type="email" disabled></label>
+                            <label>Major<input id="pfMajor" type="text" value="Computer Science"></label>
+                            <label>Catalog year
+                                <select id="pfCatalog">
+                                    <option>2026-2028</option>
+                                    <option>2024-2026</option>
+                                    <option>2022-2024</option>
+                                    <option>Earlier</option>
+                                </select>
+                            </label>
+                            <label>Expected graduation<input id="pfGrad" type="text" placeholder="Spring 2028"></label>
+                            <label>Currently taking<input id="pfCourses" type="text" placeholder="COSC 220, MATH 241"></label>
+                        </div>
+                        <label class="check"><input id="pfIntl" type="checkbox"> I'm an international student (F-1)</label>
+                        <button class="tp-button" type="submit">Save profile</button>
+                        <div class="tp-note" id="pfSaved" hidden>Saved.</div>
+                    </form>
+                </section>
+
+                <section class="tp" id="transcriptPanel" hidden>
+                    <p class="eyebrow">DEGREE PROGRESS</p>
+                    <h1 class="tp-title">Check my <span>transcript</span></h1>
+                    <p class="welcome-text">
+                        Upload your unofficial transcript to see what you still need for the
+                        Computer Science degree, what to retake, and what you can take next.
+                        Your file is read in memory only and never saved.
+                    </p>
+
+                    <div class="tp-card">
+                        <div class="tp-drop" id="tpDrop" role="button" tabindex="0">
+                            <input type="file" id="tpFile" accept=".pdf,.txt,application/pdf,text/plain">
+                            <span class="tp-drop-icon">▤</span>
+                            <strong>Drop your transcript here</strong>
+                            <small id="tpFileName">PDF or text file, up to 6 MB</small>
+                            <button class="tp-choose" id="tpChoose" type="button">Choose file</button>
+                        </div>
+                        <details class="tp-paste">
+                            <summary>Or paste the text instead</summary>
+                            <textarea id="tpPaste" rows="4" placeholder="Paste the text of your unofficial transcript here"></textarea>
+                        </details>
+                        <button class="tp-button" id="tpGo" type="button">Check my transcript</button>
+                        <div class="tp-error" id="tpError" hidden></div>
+                    </div>
+
+                    <div id="tpResults"></div>
+                </section>
+
                 <div class="messages" id="messages" aria-live="polite"></div>
             </section>
 
             <section class="composer-area">
+                <div class="chips" id="chips">
+                    <button type="button" class="chip" data-prompt="I failed a class. What should I do next and how does it affect my graduation?">I failed a class</button>
+                    <button type="button" class="chip" data-prompt="Plan my next semester for me.">Plan my next semester</button>
+                    <button type="button" class="chip" data-prompt="Where can I find a tutor at Morgan State?">Find a tutor</button>
+                    <button type="button" class="chip" data-prompt="Explain OPT and CPT for international students.">OPT/CPT help</button>
+                </div>
+
                 <form class="composer" id="chatForm">
                     <textarea
                         id="messageInput"
@@ -135,6 +244,35 @@
         </main>
     </div>
 
-    <script src="app.js"></script>
+    <div class="auth" id="authScreen" hidden>
+        <div class="auth-card">
+            <div class="brand auth-brand">
+                <div class="logo">H</div>
+                <div>
+                    <h2>Helpmate</h2>
+                    <p>Morgan CS Assistant</p>
+                </div>
+            </div>
+            <h1 id="authTitle">Welcome back</h1>
+            <p class="auth-sub" id="authSub">Log in to pick up where you left off.</p>
+
+            <form id="authForm">
+                <label id="authNameRow" hidden>Full name<input id="authName" type="text" autocomplete="name"></label>
+                <label>Email<input id="authEmail" type="email" placeholder="you@morgan.edu" autocomplete="email" required></label>
+                <label>Password<input id="authPass" type="password" autocomplete="current-password" required></label>
+                <div class="tp-error" id="authError" hidden></div>
+                <button class="tp-button" id="authSubmit" type="submit">Log in</button>
+            </form>
+
+            <p class="auth-switch"><span id="authSwitchText">New to Helpmate?</span>
+                <button type="button" id="authSwitch">Create an account</button></p>
+            <small class="auth-demo">Demo accounts are stored only in this browser.</small>
+        </div>
+    </div>
+
+    <script src="app.js?v=6"></script>
+    <script src="transcript.js?v=6"></script>
+    <script src="auth.js?v=6"></script>
+    <script src="planner.js?v=6"></script>
 </body>
 </html>

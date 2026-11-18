@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import re
 from dataclasses import dataclass
 from typing import List, Optional, Sequence, Tuple
 
@@ -9,16 +10,29 @@ from ..schemas import Source
 
 SHARED_RULES = (
     "You are part of Helpmate, an assistant for Morgan State University computer "
-    "science students, mostly freshmen and sophomores. Answer ONLY from the "
-    "context provided. If the context does not cover the question, say you are "
-    "not sure and point the student to their academic advisor or the relevant "
-    "campus office. Never invent course numbers, deadlines, policies, or links. "
-    "You support students; you do not replace professors, advisors, or staff. "
-    "Keep answers short, friendly, and practical. "
+    "science students, mostly freshmen and sophomores. Be direct and confident. "
+    "Start with the answer to exactly what the student asked, in the first sentence. "
+    "Keep it concise: usually under 120 words, at most 2 or 3 links, no repeated "
+    "lists, and no extra background nobody asked for. Only give a long answer when the "
+    "student asks for a full plan or sequence. "
+    "For Morgan State facts (courses, prerequisites, policies, deadlines, contacts, "
+    "links), use only the context provided and never invent course numbers, "
+    "deadlines, policies, or links. Never say 'I can't confirm' or 'I don't have "
+    "details'. If the context lacks a Morgan State fact, say it in one short "
+    "sentence and give the single best office or person to ask. For general "
+    "computer science, study, career, and how-college-works questions, answer from "
+    "your own knowledge clearly and helpfully. "
+    "You support students; you do not replace professors, advisors, or staff, so "
+    "end plan and policy answers with a one-line reminder to confirm with their advisor. "
     "Write plain text only, because the chat window does not render Markdown: "
     "no asterisks, no # headings, no backticks. To list things, put each item on "
     "its own line starting with a hyphen."
 )
+
+INTL_FLAG = "International student (F-1): yes"
+INTL_TOPICS = re.compile(
+    r"\b(work|job|jobs|intern|internship|summer|graduat\w*|credits?|full[- ]?time|drop|"
+    r"withdraw\w*|retake|fail\w*|reduce|load|after|plan|next semester)\b", re.I)
 
 NO_ANSWER = (
     "I couldn't find that in my approved information yet. Please check with your "
@@ -54,16 +68,26 @@ class BaseAgent:
     def _search_query(self, message: str) -> str:
         """What to search for. Agents can override this to clean up the query."""
         return message
-    def respond(self, message: str, history: Sequence[Tuple[str, str]] = ()) -> AgentReply:
+
+    def respond(self, message: str, history: Sequence[Tuple[str, str]] = (), profile: Optional[str] = None) -> AgentReply:
         hits = self._retrieve(message)
-        if not hits:
-            return AgentReply(NO_ANSWER, [])
         entries = [e for e, _ in hits]
+        # An international student asking about plans, credits, work or graduation also
+        # gets the F-1 passages, even if they never said they are international.
+        if profile and INTL_FLAG in profile and INTL_TOPICS.search(message):
+            seen = {e.id for e in entries}
+            for e, _ in self.kb.search("F-1 international student CPT OPT employment DSO full-time", ("support",), 2):
+                if e.id not in seen:
+                    entries.append(e)
+        if not entries and self.llm is None:
+            return AgentReply(NO_ANSWER, [])
 
         if self.llm is not None:
-            answer = self.llm.generate(self.system_prompt, self._build_prompt(message, history, entries))
+            answer = self.llm.generate(self.system_prompt, self._build_prompt(message, history, entries, profile))
             if answer:
                 return AgentReply(answer, self._sources(entries))
+        if not entries:
+            return AgentReply(NO_ANSWER, [])
 
         # No language model (or it failed): quote the best passage(s) directly,
         # and cite only the pages that were actually quoted.
@@ -103,11 +127,20 @@ class BaseAgent:
         return chosen
 
     @staticmethod
-    def _build_prompt(message: str, history: Sequence[Tuple[str, str]], entries: List[Entry]) -> str:
-        context = "\n\n".join(f"[{e.title}]\n{e.text}" for e in entries)
+    def _build_prompt(message: str, history: Sequence[Tuple[str, str]], entries: List[Entry],
+                      profile: Optional[str] = None) -> str:
+        context = "\n\n".join(f"[{e.title}]\n{e.text}" for e in entries) or "(no matching passages found)"
         convo = "\n".join(f"{role}: {text}" for role, text in history[-6:])
+        who = ""
+        if profile:
+            who = (
+                "Student profile (from their Helpmate account; use it silently to personalize "
+                "the answer, never recite it back, and when the student is international mention "
+                "the relevant F-1, CPT, OPT or DSO point if the question touches it):\n"
+                f"{profile[:3000]}\n\n"
+            )
         return (
-            f"Context:\n{context}\n\n"
+            f"{who}Context:\n{context}\n\n"
             f"Recent conversation:\n{convo or '(none)'}\n\n"
             f"Student question: {message}"
         )
