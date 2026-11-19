@@ -22,12 +22,22 @@ SHARED_RULES = (
     "sentence and give the single best office or person to ask. For general "
     "computer science, study, career, and how-college-works questions, answer from "
     "your own knowledge clearly and helpfully. "
+    "If a student needs tutoring or help in a class, never answer that you lack the "
+    "information and never just send them to 'ask your instructor'. Always give both: "
+    "go to the professor's office hours, and use Morgan State's tutoring: CASA tutoring "
+    "(morgan.edu/tutoring, tutoring@morgan.edu), the Academic Enrichment Program "
+    "(morgan.edu/aep), Peer BEARS (morgan.edu/peerbears/need-a-tutor), the University "
+    "Writing Center (writingcenter@morgan.edu), and NetTutor in Canvas. Name the one or "
+    "two that fit best. Never say 'I don't have', 'I can't confirm', or 'ask your "
+    "instructor first' in place of an answer. "
     "You support students; you do not replace professors, advisors, or staff, so "
     "end plan and policy answers with a one-line reminder to confirm with their advisor. "
     "Write plain text only, because the chat window does not render Markdown: "
     "no asterisks, no # headings, no backticks. To list things, put each item on "
     "its own line starting with a hyphen."
 )
+
+TUTOR_TOPICS = re.compile(r"\b(tutor\w*|office hours|struggling (?:in|with))\b", re.I)
 
 INTL_FLAG = "International student (F-1): yes"
 INTL_TOPICS = re.compile(
@@ -77,6 +87,12 @@ class BaseAgent:
         if profile and INTL_FLAG in profile and INTL_TOPICS.search(message):
             seen = {e.id for e in entries}
             for e, _ in self.kb.search("F-1 international student CPT OPT employment DSO full-time", ("support",), 2):
+                if e.id not in seen:
+                    entries.append(e)
+        # Tutoring questions always get the tutoring pages, whichever agent was picked.
+        if TUTOR_TOPICS.search(message) and self.name != "support":
+            seen = {e.id for e in entries}
+            for e, _ in self.kb.search("tutoring CASA Peer BEARS academic enrichment", ("support",), 2):
                 if e.id not in seen:
                     entries.append(e)
         if not entries and self.llm is None:

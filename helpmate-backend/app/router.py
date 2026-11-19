@@ -83,6 +83,11 @@ _PREPARED = {agent: _prepare(terms) for agent, terms in KEYWORDS.items()}
 COURSE_CODE = re.compile(r"\b(?:cosc|math|engl|univ|clco|eegr|mgbu|inss)\s?\d{3}\b")
 
 
+# A student asking for tutoring or class help belongs with the Support agent, even when
+# the message names a course ("who can tutor me in COSC 220").
+TUTORING = re.compile(r"\b(tutor\w*|office hours|struggling (?:in|with)|need help (?:in|with) (?:my )?class)\b")
+
+
 @dataclass
 class RouteDecision:
     agent: str
@@ -108,6 +113,8 @@ class QuestionRouter:
             score += self.PHRASE_WEIGHT * sum(1 for p in phrases if p in lowered)
             if agent == "advising":
                 score += self.CODE_WEIGHT * len(COURSE_CODE.findall(lowered))
+            if agent == "support" and TUTORING.search(lowered):
+                score += 3.0
             scores[agent] = score
 
         total = sum(scores.values())
