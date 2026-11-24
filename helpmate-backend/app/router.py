@@ -56,6 +56,10 @@ KEYWORDS: Dict[str, List[str]] = {
         "visa", "housing", "tuition", "campus", "counseling", "library", "job",
         "research", "mentor", "interview", "networking", "fafsa", "grad school",
         "graduate school", "where can i find", "career center", "student org",
+        "graduate program", "graduate programs", "graduate degree", "graduate studies",
+        "masters", "master's degree", "masters degree", "phd", "doctorate", "doctoral",
+        "clubs", "sacs", "wics", "cyberx", "nsbe", "join a club", "student organization",
+        "women in computer science", "cybersecurity club", "bears den",
         "work permit", "work authorization",
         "who can tutor", "tutor me", "need a tutor", "find a tutor", "get a tutor",
         "tutoring center", "tutoring for", "tutoring in", "peer bears", "writing center",
@@ -83,6 +87,11 @@ _PREPARED = {agent: _prepare(terms) for agent, terms in KEYWORDS.items()}
 COURSE_CODE = re.compile(r"\b(?:cosc|math|engl|univ|clco|eegr|mgbu|inss)\s?\d{3}\b")
 
 
+# A student asking for tutoring or class help belongs with the Support agent, even when
+# the message names a course ("who can tutor me in COSC 220").
+TUTORING = re.compile(r"\b(tutor\w*|office hours|struggling (?:in|with)|need help (?:in|with) (?:my )?class)\b")
+
+
 @dataclass
 class RouteDecision:
     agent: str
@@ -108,6 +117,8 @@ class QuestionRouter:
             score += self.PHRASE_WEIGHT * sum(1 for p in phrases if p in lowered)
             if agent == "advising":
                 score += self.CODE_WEIGHT * len(COURSE_CODE.findall(lowered))
+            if agent == "support" and TUTORING.search(lowered):
+                score += 3.0
             scores[agent] = score
 
         total = sum(scores.values())

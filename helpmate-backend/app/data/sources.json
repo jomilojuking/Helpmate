@@ -1233,6 +1233,93 @@
         "cosc 111",
         "sequence"
       ]
+    },
+    {
+      "url": "https://www.morgan.edu/computer-science/degrees-and-programs/ms_advancedcomputing",
+      "title": "MS in Advanced Computing",
+      "category": "support",
+      "tags": [
+        "graduate school",
+        "grad school",
+        "graduate program",
+        "masters",
+        "phd",
+        "master's degree",
+        "advanced computing",
+        "ms"
+      ]
+    },
+    {
+      "url": "https://www.morgan.edu/computer-science/degrees-and-programs/phd_advcomputing",
+      "title": "PhD in Advanced and Equitable Computing",
+      "category": "support",
+      "tags": [
+        "graduate school",
+        "grad school",
+        "graduate program",
+        "masters",
+        "phd",
+        "doctorate",
+        "doctoral",
+        "advanced computing"
+      ]
+    },
+    {
+      "url": "https://www.morgan.edu/school-of-graduate-studies/admissions/application-process",
+      "title": "School of Graduate Studies - Application Process",
+      "category": "support",
+      "tags": [
+        "graduate school",
+        "grad school",
+        "graduate program",
+        "masters",
+        "phd",
+        "apply",
+        "application",
+        "admissions",
+        "deadline"
+      ]
+    },
+    {
+      "url": "https://www.morgan.edu/discover-graduate-programs",
+      "title": "Discover Graduate Programs",
+      "category": "support",
+      "tags": [
+        "graduate school",
+        "grad school",
+        "graduate program",
+        "masters",
+        "phd",
+        "graduate programs",
+        "graduate degrees"
+      ]
+    },
+    {
+      "url": "https://www.morgan.edu/osld/studentorgs",
+      "title": "Student Organizations (Bears Den)",
+      "category": "support",
+      "tags": [
+        "club",
+        "clubs",
+        "student organization",
+        "student organizations",
+        "bears den",
+        "join a club",
+        "cybersecurity club",
+        "women in computer science"
+      ]
+    },
+    {
+      "url": "https://www.morgan.edu/cap-center",
+      "title": "Cybersecurity Assurance and Policy (CAP) Center",
+      "category": "support",
+      "tags": [
+        "cybersecurity",
+        "cyber",
+        "security",
+        "cyber club",
+        "scholarship"
+      ]
     }
   ]
 }

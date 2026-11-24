@@ -29,6 +29,10 @@ router = QuestionRouter()
         ("What math classes do I need?", "advising"),
         ("What are the options for the quantum track?", "advising"),
         ("What do I take junior year?", "advising"),
+        ("What graduate programs does Morgan offer?", "support"),
+        ("Should I get a master's degree in computer science?", "support"),
+        ("How do I apply to the PhD program?", "support"),
+        ("How do I graduate on time after failing a course?", "advising"),
     ],
 )
 def test_routes_sample_questions(question, expected):
