@@ -25,3 +25,24 @@ def test_reset_clears_only_the_requested_session():
         ("Student", "Where can I find campus clubs?")
     ]
     assert preserved.last_agent == "clubs"
+
+
+
+def test_idle_session_expires_but_recent_session_survives(monkeypatch):
+    clock = Mock(return_value=0.0)
+    monkeypatch.setattr("app.orchestrator.monotonic", clock)
+    orchestrator = Orchestrator(router=Mock(), agents={})
+
+    idle = orchestrator._get_session("idle-chat")
+    idle.history.append(("Student", "What are the prerequisites?"))
+    idle.last_agent = "academics"
+
+    clock.return_value = 29 * 60
+    active = orchestrator._get_session("active-chat")
+
+    clock.return_value = 30 * 60
+    assert orchestrator._get_session("active-chat") is active
+
+    restarted = orchestrator._get_session("idle-chat")
+    assert not restarted.history
+    assert restarted.last_agent is None
