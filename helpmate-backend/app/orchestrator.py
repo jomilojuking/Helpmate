@@ -34,6 +34,9 @@ class Orchestrator:
         with self._lock:
             return self._sessions.setdefault(session_id, Session())
 
+    def reset_session(self, session_id: str) -> None:
+        with self._lock:
+            self._sessions.pop(session_id, None)
     def handle(self, message: str, session_id: Optional[str] = None, profile: Optional[str] = None) -> ChatResponse:
         session_id = session_id or uuid.uuid4().hex
         session = self._get_session(session_id)
