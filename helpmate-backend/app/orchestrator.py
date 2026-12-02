@@ -5,6 +5,7 @@ import threading
 import uuid
 from collections import deque
 from dataclasses import dataclass, field
+from time import monotonic
 from typing import Deque, Dict, Optional, Tuple
 
 from .agents.base import BaseAgent
@@ -28,11 +29,28 @@ class Orchestrator:
         self.router = router
         self.agents = agents
         self._sessions: Dict[str, Session] = {}
+        self._session_last_active: Dict[str, float] = {}
         self._lock = threading.Lock()
 
     def _get_session(self, session_id: str) -> Session:
         with self._lock:
+            now = monotonic()
+            expired_ids = [
+                stale_id
+                for stale_id, last_active in self._session_last_active.items()
+                if now - last_active >= 30 * 60
+            ]
+            for stale_id in expired_ids:
+                self._sessions.pop(stale_id, None)
+                del self._session_last_active[stale_id]
+
+            self._session_last_active[session_id] = now
             return self._sessions.setdefault(session_id, Session())
+
+    def reset_session(self, session_id: str) -> None:
+        with self._lock:
+            self._sessions.pop(session_id, None)
+            self._session_last_active.pop(session_id, None)
 
     def handle(self, message: str, session_id: Optional[str] = None, profile: Optional[str] = None) -> ChatResponse:
         session_id = session_id or uuid.uuid4().hex
