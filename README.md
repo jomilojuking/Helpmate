@@ -7,7 +7,7 @@ Department of Computer Science, Morgan State University, Baltimore, MD, USA
 
 ## Abstract
 
-New computer science students often struggle to find advising rules, tutoring, career resources, and international student requirements, because this information is spread across many university web pages and offices. We present Helpmate, an AI support assistant that answers student questions in a chat interface using approved Morgan State University information and links every answer to its source page. A keyword router sends each question to one of three specialist agents (advising, learning, or support). The agent retrieves relevant passages from a knowledge base built from 105 university sources using BM25 ranking [15], and Claude Sonnet [1] writes the reply from those passages, following the retrieval-augmented generation approach [6]. Helpmate also includes a transcript checker, a semester planner, and a graduation timeline. The system runs with a single Docker Compose command [7] and is evaluated with an automated test suite and a 32-question answer-quality benchmark.
+New computer science students often struggle to find advising rules, tutoring, career resources, and international student requirements, because this information is spread across many university web pages and offices. We present Helpmate, an AI support assistant that answers student questions in a chat interface using approved Morgan State University information and links every answer to its source page. A keyword router sends each question to one of three specialist agents (advising, learning, or support). The agent retrieves relevant passages from a knowledge base built from 105 approved sources using BM25 ranking [15], and Claude Sonnet [1] writes the reply from those passages, following the retrieval-augmented generation approach [6]. Helpmate also includes a transcript checker, a semester planner, and a graduation timeline. The system runs with a single Docker Compose command [7] and is evaluated with an automated test suite and a 32-question answer-quality benchmark.
 
 **CCS Concepts:** • Information systems → Question answering; Retrieval models and ranking. • Applied computing → Education.
 
@@ -77,7 +77,7 @@ The frontend (`helpmate-frontend/`) is plain HTML, CSS, and JavaScript, served b
 The backend (`helpmate-backend/`) uses Python 3.12 and FastAPI [13], served by Uvicorn, with request and response models defined in Pydantic. A keyword router scores each question and sends it to one of three agents:
 
 - **Advising agent**: courses, prerequisites, and degree plans
-- **Learning agent**: CS concepts and debugging help
+- **Learning agent**: CS concepts (recursion, Big O, data structures), debugging, and exam study tips
 - **Support agent**: tutoring, careers, scholarships, and OISS (CPT/OPT)
 
 The selected agent searches the knowledge base and passes the top passages to Claude Sonnet through the Anthropic Python SDK [2], which writes the reply. Each conversation keeps a short memory for 30 minutes so follow-up questions make sense. Without an API key, the agents answer directly from the retrieved passages.
@@ -91,7 +91,7 @@ The knowledge base is built from the 105 sources listed in `app/data/sources.jso
 3. splits the text into chunks of about 150 words;
 4. stores each chunk with its source URL and fetch time, and indexes it for BM25 search.
 
-Nothing about Morgan State is hard-coded in the application. If a page cannot be fetched, Helpmate uses a saved backup copy when one exists, otherwise it keeps the last good version, so one bad page never wipes good data.
+University information (policies, offices, deadlines) comes from these sources rather than being written into the code, so updating a page updates Helpmate's answers. If a page cannot be fetched, Helpmate uses a saved backup copy when one exists, otherwise it keeps the last good version, so one bad page never wipes good data.
 
 ## 4 Setup
 
@@ -123,7 +123,7 @@ Then open `helpmate-backend/.env` and set:
 ANTHROPIC_API_KEY=your_api_key_here
 ```
 
-Do not commit this file. It is listed in `.gitignore` and is never copied into the Docker image.
+Do not commit this file. It is listed in `helpmate-backend/.gitignore` and `.dockerignore`, so it is never committed or copied into the Docker image.
 
 ## 5 Running Helpmate
 
@@ -172,7 +172,8 @@ helpmate/
 │   └── Dockerfile
 ├── helpmate-backend/
 │   ├── app/
-│   │   ├── main.py           # API: /chat, /feedback, /kb/search, /kb/status, /admin/refresh, /health
+│   │   ├── main.py           # API: /chat, /agents, /feedback, /kb/search, /kb/status, /admin/refresh, /health
+│   │   ├── transcript_routes.py # API: transcript upload and check
 │   │   ├── router.py         # Sends each question to the right agent
 │   │   ├── orchestrator.py   # Router -> agent -> response, with session memory
 │   │   ├── agents/           # Advising, learning, and support agents
@@ -180,7 +181,8 @@ helpmate/
 │   │   ├── ingest/           # Fetch, extract, chunk, and cache Morgan pages
 │   │   ├── transcript.py     # Transcript check against CS degree requirements
 │   │   ├── llm.py            # Claude Sonnet client
-│   │   └── data/             # sources.json, site cache, CS requirements, PDF backups
+│   │   ├── config.py, schemas.py # Settings and request/response models
+│   │   └── data/             # sources.json, site cache, CS requirements, learning topics, PDF backups
 │   ├── tests/                # pytest suite
 │   ├── eval/                 # 32-question evaluation set and scoring script
 │   ├── .env.example
@@ -215,7 +217,7 @@ It asks 32 fixed questions (14 support, 10 advising, 8 learning) and checks each
 
 ### 6.3 Student-facing measures
 
-Helpmate is also evaluated on:
+We also plan to evaluate Helpmate with students on:
 
 - accuracy of responses;
 - student feedback, collected through the "Was this helpful?" buttons in the chat;
