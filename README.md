@@ -107,6 +107,6 @@ Helpmate gives general guidance based on Morgan State information. Always confir
 
 - **Oluwajomiloju King and Tehya Purifoy** backend and AI agent integration
 - **Reagan Green**: frontend (chat interface)
-- **Kynndal Maclin**
+- **Kyndal Maclin** : Idle chat session clean up 
 
 Course: COSC 490, Morgan State University
