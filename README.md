@@ -1,7 +1,7 @@
 # Helpmate: An AI Support Assistant for Computer Science Students at Morgan State University
 
 **Oluwajomiloju King, Tehya Purifoy, Kyndal Maclin, and Reagan Green**
-Department of Computer Science, Morgan State University, Baltimore, MD, USA
+Department of Computer Science, Morgan State University
 
 ---
 
